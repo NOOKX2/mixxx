@@ -1,0 +1,38 @@
+<!DOCTYPE template>
+<!--
+  Description:
+    Gain + 3-band EQ knob column for one channel.
+  Variables:
+    i: deck number
+-->
+<Template>
+  <SetVariable name="group">[Channel<Variable name="i"/>]</SetVariable>
+  <SetVariable name="eq">[EqualizerRack1_[Channel<Variable name="i"/>]_Effect1]</SetVariable>
+  <WidgetGroup>
+    <ObjectName>EqColumn</ObjectName>
+    <Layout>vertical</Layout>
+    <Size>48f,-1me</Size>
+    <Children>
+      <Template src="skin:knob.xml">
+        <SetVariable name="Size">28f,28f</SetVariable>
+        <SetVariable name="control"><Variable name="group"/>,pregain</SetVariable>
+        <SetVariable name="label">GAIN</SetVariable>
+      </Template>
+      <Template src="skin:knob.xml">
+        <SetVariable name="Size">34f,34f</SetVariable>
+        <SetVariable name="control"><Variable name="eq"/>,parameter3</SetVariable>
+        <SetVariable name="label">HIGH</SetVariable>
+      </Template>
+      <Template src="skin:knob.xml">
+        <SetVariable name="Size">34f,34f</SetVariable>
+        <SetVariable name="control"><Variable name="eq"/>,parameter2</SetVariable>
+        <SetVariable name="label">MID</SetVariable>
+      </Template>
+      <Template src="skin:knob.xml">
+        <SetVariable name="Size">34f,34f</SetVariable>
+        <SetVariable name="control"><Variable name="eq"/>,parameter1</SetVariable>
+        <SetVariable name="label">LOW</SetVariable>
+      </Template>
+    </Children>
+  </WidgetGroup>
+</Template>

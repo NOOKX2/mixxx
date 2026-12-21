@@ -347,6 +347,11 @@ void WTrackMenu::createActions() {
         connect(m_pPurgeAct, &QAction::triggered, this, &WTrackMenu::slotPurge);
     }
 
+    if (featureIsEnabled(Feature::Remove) || featureIsEnabled(Feature::HideUnhidePurge)) {
+        m_pDeleteAct = make_parented<QAction>(tr("Delete"), this);
+        connect(m_pDeleteAct, &QAction::triggered, this, &WTrackMenu::slotDelete);
+    }
+
     if (featureIsEnabled(Feature::RemoveFromDisk)) {
         m_pRemoveFromDiskAct = make_parented<QAction>(tr("Move Track File(s) to Trash"), this);
         connect(m_pRemoveFromDiskAct,
@@ -630,6 +635,16 @@ void WTrackMenu::setupActions() {
 
     if (featureIsEnabled(Feature::LoadTo)) {
         addMenu(m_pLoadToMenu);
+        addSeparator();
+    }
+
+    if (m_pDeleteAct &&
+            (m_pTrackModel->getCapabilities() &
+                    (TrackModel::Capability::Remove |
+                            TrackModel::Capability::RemovePlaylist |
+                            TrackModel::Capability::RemoveCrate |
+                            TrackModel::Capability::Hide))) {
+        addAction(m_pDeleteAct);
         addSeparator();
     }
 
@@ -1107,6 +1122,19 @@ void WTrackMenu::updateMenus() {
         if (m_pTrackModel->hasCapabilities(TrackModel::Capability::RemoveCrate)) {
             m_pRemoveCrateAct->setEnabled(!locked);
         }
+    }
+
+    if (m_pDeleteAct) {
+        const int count = getTrackCount();
+        m_pDeleteAct->setText(count > 1
+                        ? tr("Delete %1 Tracks").arg(count)
+                        : tr("Delete"));
+        const bool canRemove = static_cast<bool>(m_pTrackModel->getCapabilities() &
+                (TrackModel::Capability::Remove |
+                        TrackModel::Capability::RemovePlaylist |
+                        TrackModel::Capability::RemoveCrate));
+        const bool locked = m_pTrackModel->hasCapabilities(TrackModel::Capability::Locked);
+        m_pDeleteAct->setEnabled(!(canRemove && locked));
     }
 
     if (featureIsEnabled(Feature::Metadata)) {
@@ -2882,6 +2910,25 @@ void WTrackMenu::slotHide() {
     }
     m_pTrackModel->hideTracks(getTrackIndices());
     emit restoreCurrentViewStateOrIndex();
+}
+
+void WTrackMenu::slotDelete() {
+    if (!m_pTrackModel) {
+        return;
+    }
+    // Playlists and crates drop the tracks from the list; the main library
+    // hides them, so the files on disk are never touched.
+    if (m_pTrackModel->getCapabilities() &
+            (TrackModel::Capability::Remove |
+                    TrackModel::Capability::RemovePlaylist |
+                    TrackModel::Capability::RemoveCrate)) {
+        if (m_pTrackModel->hasCapabilities(TrackModel::Capability::Locked)) {
+            return;
+        }
+        slotRemove();
+    } else if (m_pTrackModel->hasCapabilities(TrackModel::Capability::Hide)) {
+        slotHide();
+    }
 }
 
 void WTrackMenu::slotUnhide() {

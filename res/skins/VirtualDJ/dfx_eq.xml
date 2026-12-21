@@ -1,0 +1,79 @@
+<!DOCTYPE template>
+<!--
+  Description:
+    DFX-style 8-band Graphic Equalizer wired to Mixxx's Main Output Graphic EQ
+    ([OutputEffectRack_[Master]_Effect1]).
+-->
+<Template>
+  <WidgetGroup>
+    <ObjectName>DfxEqPanel</ObjectName>
+    <Layout>vertical</Layout>
+    <SizePolicy>me,f</SizePolicy>
+    <MinimumSize>-1,196</MinimumSize>
+    <MaximumSize>-1,196</MaximumSize>
+    <Children>
+      <Label>
+        <ObjectName>DfxEqTitle</ObjectName>
+        <SizePolicy>me,f</SizePolicy>
+        <MinimumSize>-1,20</MinimumSize>
+        <MaximumSize>-1,20</MaximumSize>
+        <Text>DFX Equalizer</Text>
+        <Alignment>center</Alignment>
+      </Label>
+
+      <WidgetGroup>
+        <ObjectName>DfxBandsRow</ObjectName>
+        <Layout>horizontal</Layout>
+        <SizePolicy>me,f</SizePolicy>
+        <MinimumSize>-1,134</MinimumSize>
+        <MaximumSize>-1,134</MaximumSize>
+        <Children>
+          <Template src="skin:dfx_eq_band.xml"><SetVariable name="n">1</SetVariable><SetVariable name="label">Bass</SetVariable></Template>
+          <Template src="skin:dfx_eq_band.xml"><SetVariable name="n">2</SetVariable><SetVariable name="label">100</SetVariable></Template>
+          <Template src="skin:dfx_eq_band.xml"><SetVariable name="n">3</SetVariable><SetVariable name="label">220</SetVariable></Template>
+          <Template src="skin:dfx_eq_band.xml"><SetVariable name="n">4</SetVariable><SetVariable name="label">500</SetVariable></Template>
+          <Template src="skin:dfx_eq_band.xml"><SetVariable name="n">5</SetVariable><SetVariable name="label">1.1k</SetVariable></Template>
+          <Template src="skin:dfx_eq_band.xml"><SetVariable name="n">6</SetVariable><SetVariable name="label">2.5k</SetVariable></Template>
+          <Template src="skin:dfx_eq_band.xml"><SetVariable name="n">7</SetVariable><SetVariable name="label">5.5k</SetVariable></Template>
+          <Template src="skin:dfx_eq_band.xml"><SetVariable name="n">8</SetVariable><SetVariable name="label">12k</SetVariable></Template>
+        </Children>
+      </WidgetGroup>
+
+      <WidgetGroup>
+        <ObjectName>DfxEqFooter</ObjectName>
+        <Layout>horizontal</Layout>
+        <SizePolicy>me,f</SizePolicy>
+        <MinimumSize>-1,26</MinimumSize>
+        <MaximumSize>-1,26</MaximumSize>
+        <Children>
+          <WidgetGroup><Size>0me,1f</Size></WidgetGroup>
+          <PushButton>
+            <ObjectName>DfxOnButton</ObjectName>
+            <Size>54f,20f</Size>
+            <NumberStates>2</NumberStates>
+            <State>
+              <Number>0</Number>
+              <Text>OFF</Text>
+            </State>
+            <State>
+              <Number>1</Number>
+              <Text>ON</Text>
+            </State>
+            <Connection>
+              <ConfigKey>[OutputEffectRack_[Master]_Effect1],enabled</ConfigKey>
+              <ButtonState>LeftButton</ButtonState>
+            </Connection>
+          </PushButton>
+          <WidgetGroup><Size>10f,1f</Size></WidgetGroup>
+          <Template src="skin:btn.xml">
+            <SetVariable name="ObjectName">DfxResetButton</SetVariable>
+            <SetVariable name="Size">58f,20f</SetVariable>
+            <SetVariable name="text">RESET</SetVariable>
+            <SetVariable name="control">[OutputEffectRack_[Master]_Effect1],reset</SetVariable>
+          </Template>
+          <WidgetGroup><Size>0me,1f</Size></WidgetGroup>
+        </Children>
+      </WidgetGroup>
+    </Children>
+  </WidgetGroup>
+</Template>

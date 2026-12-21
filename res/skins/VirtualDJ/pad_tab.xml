@@ -1,0 +1,21 @@
+<!DOCTYPE template>
+<!--
+  Description:
+    Radio-style pad page tab.
+  Variables:
+    i: deck number, mode: page index, text
+-->
+<Template>
+  <PushButton>
+    <ObjectName>PadTab</ObjectName>
+    <Size>-1me,20f</Size>
+    <NumberStates>2</NumberStates>
+    <State><Number>0</Number><Text><Variable name="text"/></Text></State>
+    <State><Number>1</Number><Text><Variable name="text"/></Text></State>
+    <Connection>
+      <ConfigKey persist="true">[VDJ],pads<Variable name="i"/>_mode</ConfigKey>
+      <Transform><IsEqual><Variable name="mode"/></IsEqual></Transform>
+      <ButtonState>LeftButton</ButtonState>
+    </Connection>
+  </PushButton>
+</Template>

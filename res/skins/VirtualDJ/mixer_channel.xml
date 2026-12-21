@@ -1,0 +1,77 @@
+<!DOCTYPE template>
+<!--
+  Description:
+    Channel volume fader with its level meter and headphone (PFL) button.
+  Variables:
+    i: deck number, vu: vu image (vu_blue / vu_red)
+-->
+<Template>
+  <SetVariable name="group">[Channel<Variable name="i"/>]</SetVariable>
+  <WidgetGroup>
+    <ObjectName>FaderColumn</ObjectName>
+    <Layout>vertical</Layout>
+    <Size>46f,-1me</Size>
+    <Children>
+      <WidgetGroup>
+        <Layout>horizontal</Layout>
+        <SizePolicy>me,me</SizePolicy>
+        <Children>
+          <WidgetGroup><Size>0me,1f</Size></WidgetGroup>
+          <VuMeter>
+            <TooltipId>channel_VuMeter</TooltipId>
+            <Size>6f,-1me</Size>
+            <PathBack scalemode="STRETCH">image/vu_bg.svg</PathBack>
+            <PathVu scalemode="STRETCH">image/<Variable name="vu"/>.svg</PathVu>
+            <Horizontal>false</Horizontal>
+            <PeakHoldSize>3</PeakHoldSize>
+            <PeakHoldTime>400</PeakHoldTime>
+            <PeakFallTime>40</PeakFallTime>
+            <PeakFallStep>2</PeakFallStep>
+            <Connection>
+              <ConfigKey><Variable name="group"/>,vu_meter</ConfigKey>
+            </Connection>
+          </VuMeter>
+          <SliderComposed>
+            <TooltipId>channel_volume</TooltipId>
+            <Size>34f,-1me</Size>
+            <MinimumSize>34,120</MinimumSize>
+            <Slider scalemode="STRETCH">image/slider_v.svg</Slider>
+            <Handle scalemode="STRETCH_ASPECT">image/handle_v.svg</Handle>
+            <Horizontal>false</Horizontal>
+            <Connection>
+              <ConfigKey><Variable name="group"/>,volume</ConfigKey>
+            </Connection>
+          </SliderComposed>
+          <WidgetGroup><Size>0me,1f</Size></WidgetGroup>
+        </Children>
+      </WidgetGroup>
+      <WidgetGroup>
+        <Layout>horizontal</Layout>
+        <SizePolicy>me,min</SizePolicy>
+        <Children>
+          <WidgetGroup><Size>0me,1f</Size></WidgetGroup>
+          <PushButton>
+            <TooltipId>pfl</TooltipId>
+            <ObjectName>PflButton</ObjectName>
+            <Size>34f,26f</Size>
+            <NumberStates>2</NumberStates>
+            <State>
+              <Number>0</Number>
+              <Pressed scalemode="STRETCH_ASPECT">image/ic_headphones.svg</Pressed>
+              <Unpressed scalemode="STRETCH_ASPECT">image/ic_headphones.svg</Unpressed>
+            </State>
+            <State>
+              <Number>1</Number>
+              <Pressed scalemode="STRETCH_ASPECT">image/ic_headphones.svg</Pressed>
+              <Unpressed scalemode="STRETCH_ASPECT">image/ic_headphones.svg</Unpressed>
+            </State>
+            <Connection>
+              <ConfigKey><Variable name="group"/>,pfl</ConfigKey>
+            </Connection>
+          </PushButton>
+          <WidgetGroup><Size>0me,1f</Size></WidgetGroup>
+        </Children>
+      </WidgetGroup>
+    </Children>
+  </WidgetGroup>
+</Template>

@@ -1,0 +1,116 @@
+<!DOCTYPE template>
+<!--
+  Description:
+    Top bar: recording pill, layout switch, waveform toggle, mic, master volume, panels, logo.
+-->
+<Template>
+  <WidgetGroup>
+    <ObjectName>TopBar</ObjectName>
+    <Layout>horizontal</Layout>
+    <SizePolicy>me,f</SizePolicy>
+    <MinimumSize>-1,34</MinimumSize>
+    <MaximumSize>-1,34</MaximumSize>
+    <Children>
+      <WidgetGroup><Size>90f,1f</Size></WidgetGroup>
+
+      <PushButton>
+        <ObjectName>TopPill</ObjectName>
+        <Size>126f,22f</Size>
+        <NumberStates>3</NumberStates>
+        <State><Number>0</Number><Text>●  NOT RECORDING</Text></State>
+        <State><Number>1</Number><Text>●  STARTING…</Text></State>
+        <State><Number>2</Number><Text>●  RECORDING</Text></State>
+        <Connection>
+          <ConfigKey>[Recording],toggle_recording</ConfigKey>
+          <ButtonState>LeftButton</ButtonState>
+        </Connection>
+        <Connection>
+          <ConfigKey>[Recording],status</ConfigKey>
+          <ConnectValueFromWidget>false</ConnectValueFromWidget>
+        </Connection>
+      </PushButton>
+
+      <WidgetGroup><Size>14f,1f</Size></WidgetGroup>
+
+      <Label>
+        <ObjectName>TopLabel</ObjectName>
+        <Text>LAYOUT</Text>
+      </Label>
+
+      <PushButton>
+        <ObjectName>LayoutSelect</ObjectName>
+        <Size>84f,22f</Size>
+        <NumberStates>2</NumberStates>
+        <State>
+          <Number>0</Number>
+          <Text>STARTER     ▾</Text>
+        </State>
+        <State>
+          <Number>1</Number>
+          <Text>LIBRARY     ▾</Text>
+        </State>
+        <Connection>
+          <ConfigKey>[Skin],show_maximized_library</ConfigKey>
+        </Connection>
+      </PushButton>
+
+      <WidgetGroup><Size>0me,1f</Size></WidgetGroup>
+
+      <Template src="skin:btn_icon.xml">
+        <SetVariable name="ObjectName">LayoutGrid</SetVariable>
+        <SetVariable name="Size">92f,24f</SetVariable>
+        <SetVariable name="icon">image/ic_grid.svg</SetVariable>
+        <SetVariable name="control">[VDJ],show_waveform</SetVariable>
+      </Template>
+
+      <WidgetGroup><Size>0me,1f</Size></WidgetGroup>
+
+      <Template src="skin:btn_icon.xml">
+        <SetVariable name="ObjectName">TopIcon</SetVariable>
+        <SetVariable name="Size">28f,24f</SetVariable>
+        <SetVariable name="icon">image/ic_mic.svg</SetVariable>
+        <SetVariable name="control">[Microphone],talkover</SetVariable>
+      </Template>
+
+      <WidgetGroup><Size>22f,1f</Size></WidgetGroup>
+
+      <WidgetGroup>
+        <Size>20f,20f</Size>
+        <BackPath scalemode="STRETCH_ASPECT">image/ic_speaker.svg</BackPath>
+      </WidgetGroup>
+      <SliderComposed>
+        <ObjectName>MasterVolume</ObjectName>
+        <Size>90f,24f</Size>
+        <Slider scalemode="STRETCH">image/slider_h.svg</Slider>
+        <Handle scalemode="STRETCH_ASPECT">image/handle_h_small.svg</Handle>
+        <Horizontal>true</Horizontal>
+        <Connection>
+          <ConfigKey>[Master],gain</ConfigKey>
+        </Connection>
+      </SliderComposed>
+
+      <WidgetGroup><Size>0me,1f</Size></WidgetGroup>
+
+      <PushButton>
+        <ObjectName>TopGear</ObjectName>
+        <Size>26f,24f</Size>
+        <NumberStates>2</NumberStates>
+        <State><Number>0</Number><Text>⚙</Text></State>
+        <State><Number>1</Number><Text>⚙</Text></State>
+        <Connection>
+          <ConfigKey>[VDJ],show_info</ConfigKey>
+        </Connection>
+      </PushButton>
+
+      <WidgetGroup><Size>10f,1f</Size></WidgetGroup>
+
+      <Label>
+        <ObjectName>Logo</ObjectName>
+        <Size>72f,22f</Size>
+        <Text>MIXXX</Text>
+        <Alignment>center</Alignment>
+      </Label>
+      <WidgetGroup><Size>6f,1f</Size></WidgetGroup>
+    </Children>
+  </WidgetGroup>
+</Template>

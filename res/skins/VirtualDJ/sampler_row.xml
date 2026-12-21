@@ -1,0 +1,34 @@
+<!DOCTYPE template>
+<!--
+  Description:
+    One sampler slot as a list row: play button + loaded track title.
+  Variables:
+    s: sampler number
+-->
+<Template>
+  <SetVariable name="group">[Sampler<Variable name="s"/>]</SetVariable>
+  <WidgetGroup>
+    <ObjectName>SamplerRow</ObjectName>
+    <Layout>horizontal</Layout>
+    <SizePolicy>me,f</SizePolicy>
+    <MinimumSize>-1,20</MinimumSize>
+    <MaximumSize>-1,20</MaximumSize>
+    <Children>
+      <Template src="skin:btn_display.xml">
+        <SetVariable name="ObjectName">SamplerPlay</SetVariable>
+        <SetVariable name="Size">26f,18f</SetVariable>
+        <SetVariable name="text"><Variable name="s"/></SetVariable>
+        <SetVariable name="left"><Variable name="group"/>,cue_gotoandplay</SetVariable>
+        <SetVariable name="display"><Variable name="group"/>,play_indicator</SetVariable>
+      </Template>
+      <TrackProperty>
+        <ObjectName>SamplerTitle</ObjectName>
+        <SizePolicy>me,me</SizePolicy>
+        <MinimumSize>1,-1</MinimumSize>
+        <Property>titleInfo</Property>
+        <Group><Variable name="group"/></Group>
+        <Elide>right</Elide>
+      </TrackProperty>
+    </Children>
+  </WidgetGroup>
+</Template>

@@ -251,6 +251,17 @@ void EffectsManager::readEffectsXml() {
     if (!data.outputChainPreset.isNull()) {
         m_outputEffectChain->loadChainPreset(data.outputChainPreset);
     }
+    if (m_outputEffectChain) {
+        const auto pOutputEqSlot = m_outputEffectChain->getEffectSlot(0);
+        if (pOutputEqSlot && !pOutputEqSlot->isLoaded()) {
+            const auto pGraphicEq = m_pBackendManager->getManifest(
+                    QStringLiteral("org.mixxx.effects.graphiceq"),
+                    EffectBackendType::BuiltIn);
+            if (pGraphicEq) {
+                pOutputEqSlot->loadEffectWithDefaults(pGraphicEq);
+            }
+        }
+    }
 
     QHashIterator<QString, EffectManifestPointer> eqIt(data.eqEffectManifests);
     while (eqIt.hasNext()) {

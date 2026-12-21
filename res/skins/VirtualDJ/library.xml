@@ -1,0 +1,309 @@
+<!DOCTYPE template>
+<!--
+  Description:
+    Browser area: icon strip | folder tree | track list | AUTOMIX side panel | info panel.
+-->
+<Template>
+  <WidgetGroup>
+    <ObjectName>LibraryContainer</ObjectName>
+    <Layout>horizontal</Layout>
+    <SizePolicy>me,me</SizePolicy>
+    <Children>
+
+      <WidgetGroup>
+        <ObjectName>IconStrip</ObjectName>
+        <Layout>vertical</Layout>
+        <Size>22f,-1me</Size>
+        <Children>
+          <Template src="skin:btn.xml">
+            <SetVariable name="ObjectName">StripButton</SetVariable>
+            <SetVariable name="Size">18f,18f</SetVariable>
+            <SetVariable name="text">⌕</SetVariable>
+            <SetVariable name="control">[Skin],show_maximized_library</SetVariable>
+          </Template>
+          <Template src="skin:btn.xml">
+            <SetVariable name="ObjectName">StripButton</SetVariable>
+            <SetVariable name="Size">18f,18f</SetVariable>
+            <SetVariable name="text">+</SetVariable>
+            <SetVariable name="control">[VDJ],show_automix</SetVariable>
+          </Template>
+          <WidgetGroup><Size>1f,0me</Size></WidgetGroup>
+          <Template src="skin:btn.xml">
+            <SetVariable name="ObjectName">StripButton</SetVariable>
+            <SetVariable name="Size">18f,18f</SetVariable>
+            <SetVariable name="text">i</SetVariable>
+            <SetVariable name="control">[VDJ],show_info</SetVariable>
+          </Template>
+        </Children>
+      </WidgetGroup>
+
+      <Splitter>
+        <ObjectName>LibrarySplitter</ObjectName>
+        <Orientation>horizontal</Orientation>
+        <SizePolicy>me,me</SizePolicy>
+        <SplitSizesConfigKey>[VDJ],browser_splitsize</SplitSizesConfigKey>
+        <SplitSizes>170,430,190,230</SplitSizes>
+        <Collapsible>0,0,0,0</Collapsible>
+        <Children>
+
+          <LibrarySidebar>
+            <MinimumSize>160,50</MinimumSize>
+          </LibrarySidebar>
+
+          <WidgetGroup>
+            <ObjectName>TrackListPane</ObjectName>
+            <Layout>vertical</Layout>
+            <SizePolicy>me,me</SizePolicy>
+            <Children>
+              <WidgetGroup>
+                <ObjectName>SearchRow</ObjectName>
+                <Layout>horizontal</Layout>
+                <SizePolicy>me,f</SizePolicy>
+                <MinimumSize>-1,26</MinimumSize>
+                <MaximumSize>-1,26</MaximumSize>
+                <Children>
+                  <SearchBox></SearchBox>
+                </Children>
+              </WidgetGroup>
+              <Library>
+                <ShowButtonText>false</ShowButtonText>
+                <TrackTableBackgroundColorOpacity>0.2</TrackTableBackgroundColorOpacity>
+                <SignalColor>#2f9fe0</SignalColor>
+              </Library>
+            </Children>
+          </WidgetGroup>
+
+          <WidgetGroup>
+            <ObjectName>AutomixPane</ObjectName>
+            <Layout>vertical</Layout>
+            <SizePolicy>me,me</SizePolicy>
+            <MinimumSize>180,50</MinimumSize>
+            <Children>
+              <WidgetGroup>
+                <ObjectName>AutomixHeader</ObjectName>
+                <Layout>horizontal</Layout>
+                <SizePolicy>me,f</SizePolicy>
+                <MinimumSize>-1,22</MinimumSize>
+                <MaximumSize>-1,22</MaximumSize>
+                <Children>
+                  <Template src="skin:btn.xml">
+                    <SetVariable name="ObjectName">AutomixToggle</SetVariable>
+                    <SetVariable name="Size">20f,18f</SetVariable>
+                    <SetVariable name="text">⇄</SetVariable>
+                    <SetVariable name="control">[AutoDJ],enabled</SetVariable>
+                  </Template>
+                  <Label><ObjectName>AutomixTitle</ObjectName><Text>AUTOMIX</Text></Label>
+                  <WidgetGroup><Size>0me,1f</Size></WidgetGroup>
+                  <Template src="skin:btn.xml">
+                    <SetVariable name="ObjectName">AutomixButton</SetVariable>
+                    <SetVariable name="Size">22f,18f</SetVariable>
+                    <SetVariable name="text">⤨</SetVariable>
+                    <SetVariable name="control">[AutoDJ],shuffle_playlist</SetVariable>
+                  </Template>
+                  <Template src="skin:btn.xml">
+                    <SetVariable name="ObjectName">AutomixButton</SetVariable>
+                    <SetVariable name="Size">22f,18f</SetVariable>
+                    <SetVariable name="text">⏭</SetVariable>
+                    <SetVariable name="control">[AutoDJ],skip_next</SetVariable>
+                  </Template>
+                  <Template src="skin:btn.xml">
+                    <SetVariable name="ObjectName">AutomixButton</SetVariable>
+                    <SetVariable name="Size">30f,18f</SetVariable>
+                    <SetVariable name="text">FADE</SetVariable>
+                    <SetVariable name="control">[AutoDJ],fade_now</SetVariable>
+                  </Template>
+                </Children>
+              </WidgetGroup>
+
+              <WidgetGroup>
+                <ObjectName>ListHeader</ObjectName>
+                <Layout>horizontal</Layout>
+                <SizePolicy>me,f</SizePolicy>
+                <MinimumSize>-1,16</MinimumSize>
+                <MaximumSize>-1,16</MaximumSize>
+                <Children>
+                  <Label><ObjectName>ListHeaderCell</ObjectName><Size>30f,-1me</Size><Text>#</Text></Label>
+                  <Label><ObjectName>ListHeaderCell</ObjectName><SizePolicy>me,me</SizePolicy><Text>Sampler</Text></Label>
+                </Children>
+              </WidgetGroup>
+
+              <WidgetGroup>
+                <ObjectName>SamplerList</ObjectName>
+                <Layout>vertical</Layout>
+                <SizePolicy>me,me</SizePolicy>
+                <Children>
+                  <Template src="skin:sampler_row.xml"><SetVariable name="s">1</SetVariable></Template>
+                  <Template src="skin:sampler_row.xml"><SetVariable name="s">2</SetVariable></Template>
+                  <Template src="skin:sampler_row.xml"><SetVariable name="s">3</SetVariable></Template>
+                  <Template src="skin:sampler_row.xml"><SetVariable name="s">4</SetVariable></Template>
+                  <Template src="skin:sampler_row.xml"><SetVariable name="s">5</SetVariable></Template>
+                  <Template src="skin:sampler_row.xml"><SetVariable name="s">6</SetVariable></Template>
+                  <Template src="skin:sampler_row.xml"><SetVariable name="s">7</SetVariable></Template>
+                  <Template src="skin:sampler_row.xml"><SetVariable name="s">8</SetVariable></Template>
+                  <WidgetGroup><Size>1f,0me</Size></WidgetGroup>
+                </Children>
+              </WidgetGroup>
+
+              <WidgetGroup>
+                <ObjectName>BottomTabs</ObjectName>
+                <Layout>horizontal</Layout>
+                <SizePolicy>me,f</SizePolicy>
+                <MinimumSize>-1,20</MinimumSize>
+                <MaximumSize>-1,20</MaximumSize>
+                <Children>
+                  <Label><ObjectName>BottomTab</ObjectName><SizePolicy>me,me</SizePolicy><Text>Sidelist</Text><Alignment>center</Alignment></Label>
+                  <Label><ObjectName>BottomTab</ObjectName><SizePolicy>me,me</SizePolicy><Text>Sampler</Text><Alignment>center</Alignment></Label>
+                  <Label><ObjectName>BottomTabActive</ObjectName><SizePolicy>me,me</SizePolicy><Text>Automix</Text><Alignment>center</Alignment></Label>
+                </Children>
+              </WidgetGroup>
+            </Children>
+            <Connection>
+              <ConfigKey>[VDJ],show_automix</ConfigKey>
+              <BindProperty>visible</BindProperty>
+            </Connection>
+          </WidgetGroup>
+
+          <WidgetGroup>
+            <ObjectName>InfoPane</ObjectName>
+            <Layout>vertical</Layout>
+            <SizePolicy>me,me</SizePolicy>
+            <MinimumSize>210,50</MinimumSize>
+            <Children>
+              <WidgetGroup>
+                <ObjectName>PreviewRow</ObjectName>
+                <Layout>horizontal</Layout>
+                <SizePolicy>me,f</SizePolicy>
+                <MinimumSize>-1,20</MinimumSize>
+                <MaximumSize>-1,20</MaximumSize>
+                <Children>
+                  <Template src="skin:btn_display.xml">
+                    <SetVariable name="ObjectName">PreviewPlay</SetVariable>
+                    <SetVariable name="Size">18f,16f</SetVariable>
+                    <SetVariable name="text">▶</SetVariable>
+                    <SetVariable name="left">[PreviewDeck1],play</SetVariable>
+                    <SetVariable name="display">[PreviewDeck1],play_indicator</SetVariable>
+                  </Template>
+                  <Overview>
+                    <ObjectName>PreviewOverview</ObjectName>
+                    <Group>[PreviewDeck1]</Group>
+                    <SizePolicy>me,me</SizePolicy>
+                    <BgColor>#141414</BgColor>
+                    <SignalColor>#9a9a9a</SignalColor>
+                    <PlayPosColor>#ffffff</PlayPosColor>
+                    <Connection>
+                      <ConfigKey>[PreviewDeck1],playposition</ConfigKey>
+                      <EmitOnDownPress>false</EmitOnDownPress>
+                    </Connection>
+                  </Overview>
+                  <WidgetGroup>
+                    <Size>16f,16f</Size>
+                    <BackPath scalemode="STRETCH_ASPECT">image/ic_headphones.svg</BackPath>
+                  </WidgetGroup>
+                </Children>
+              </WidgetGroup>
+
+              <WidgetGroup>
+                <ObjectName>RightPaneTabs</ObjectName>
+                <Layout>horizontal</Layout>
+                <SizePolicy>me,f</SizePolicy>
+                <MinimumSize>-1,20</MinimumSize>
+                <MaximumSize>-1,20</MaximumSize>
+                <Children>
+                  <PushButton>
+                    <ObjectName>RightPaneTab</ObjectName>
+                    <SizePolicy>me,me</SizePolicy>
+                    <NumberStates>2</NumberStates>
+                    <State><Number>0</Number><Text>DFX EQ</Text></State>
+                    <State><Number>1</Number><Text>DFX EQ</Text></State>
+                    <Connection>
+                      <ConfigKey>[VDJ],right_pane_tab</ConfigKey>
+                      <Transform><IsEqual>0</IsEqual></Transform>
+                      <ButtonState>LeftButton</ButtonState>
+                    </Connection>
+                  </PushButton>
+                  <PushButton>
+                    <ObjectName>RightPaneTab</ObjectName>
+                    <SizePolicy>me,me</SizePolicy>
+                    <NumberStates>2</NumberStates>
+                    <State><Number>0</Number><Text>Track Info</Text></State>
+                    <State><Number>1</Number><Text>Track Info</Text></State>
+                    <Connection>
+                      <ConfigKey>[VDJ],right_pane_tab</ConfigKey>
+                      <Transform><IsEqual>1</IsEqual></Transform>
+                      <ButtonState>LeftButton</ButtonState>
+                    </Connection>
+                  </PushButton>
+                </Children>
+              </WidgetGroup>
+
+              <WidgetGroup>
+                <Layout>vertical</Layout>
+                <SizePolicy>me,me</SizePolicy>
+                <Children>
+                  <Template src="skin:dfx_eq.xml"/>
+                  <WidgetGroup><Size>1f,0me</Size></WidgetGroup>
+                </Children>
+                <Connection>
+                  <ConfigKey>[VDJ],right_pane_tab</ConfigKey>
+                  <Transform><IsEqual>0</IsEqual></Transform>
+                  <BindProperty>visible</BindProperty>
+                </Connection>
+              </WidgetGroup>
+
+              <WidgetGroup>
+                <Layout>vertical</Layout>
+                <SizePolicy>me,me</SizePolicy>
+                <Children>
+                  <WidgetGroup>
+                    <Layout>horizontal</Layout>
+                    <SizePolicy>me,min</SizePolicy>
+                    <Children>
+                      <CoverArt>
+                        <ObjectName>LibraryCoverArt</ObjectName>
+                        <TooltipId>coverart</TooltipId>
+                        <Size>64f,64f</Size>
+                      </CoverArt>
+                      <WidgetGroup>
+                        <Layout>vertical</Layout>
+                        <SizePolicy>me,me</SizePolicy>
+                        <Children>
+                          <WidgetGroup><Size>1f,0me</Size></WidgetGroup>
+                          <StarRating>
+                            <TooltipId>starrating</TooltipId>
+                            <Size>70f,14f</Size>
+                            <Group>[PreviewDeck1]</Group>
+                          </StarRating>
+                        </Children>
+                      </WidgetGroup>
+                    </Children>
+                  </WidgetGroup>
+
+                  <WidgetGroup><Size>1f,8f</Size></WidgetGroup>
+                  <Template src="skin:info_field.xml"><SetVariable name="caption">Year:</SetVariable><SetVariable name="property">year</SetVariable></Template>
+                  <Template src="skin:info_field.xml"><SetVariable name="caption">Album:</SetVariable><SetVariable name="property">album</SetVariable></Template>
+                  <Template src="skin:info_field.xml"><SetVariable name="caption">Genre:</SetVariable><SetVariable name="property">genre</SetVariable></Template>
+                  <Template src="skin:info_field.xml"><SetVariable name="caption">Key:</SetVariable><SetVariable name="property">keyText</SetVariable></Template>
+                  <Template src="skin:info_field.xml"><SetVariable name="caption">BPM:</SetVariable><SetVariable name="property">bpmText</SetVariable></Template>
+                  <Template src="skin:info_field.xml"><SetVariable name="caption">Play Count:</SetVariable><SetVariable name="property">timesPlayed</SetVariable></Template>
+                  <Template src="skin:info_field.xml"><SetVariable name="caption">Comment:</SetVariable><SetVariable name="property">comment</SetVariable></Template>
+                  <Template src="skin:info_field.xml"><SetVariable name="caption">Grouping:</SetVariable><SetVariable name="property">grouping</SetVariable></Template>
+                  <WidgetGroup><Size>1f,0me</Size></WidgetGroup>
+                </Children>
+                <Connection>
+                  <ConfigKey>[VDJ],right_pane_tab</ConfigKey>
+                  <Transform><IsEqual>1</IsEqual></Transform>
+                  <BindProperty>visible</BindProperty>
+                </Connection>
+              </WidgetGroup>
+            </Children>
+            <Connection>
+              <ConfigKey>[VDJ],show_info</ConfigKey>
+              <BindProperty>visible</BindProperty>
+            </Connection>
+          </WidgetGroup>
+
+        </Children>
+      </Splitter>
+    </Children>
+  </WidgetGroup>
+</Template>

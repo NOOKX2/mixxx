@@ -1,0 +1,58 @@
+<!DOCTYPE template>
+<!--
+  Description:
+    BPM / REMAIN box in the deck header.
+  Variables:
+    i
+-->
+<Template>
+  <SetVariable name="group">[Channel<Variable name="i"/>]</SetVariable>
+  <WidgetGroup>
+    <ObjectName>DeckInfoBox</ObjectName>
+    <Layout>vertical</Layout>
+    <Size>124f,-1me</Size>
+    <Children>
+      <WidgetGroup>
+        <ObjectName>DeckInfoRow</ObjectName>
+        <Layout>horizontal</Layout>
+        <SizePolicy>me,me</SizePolicy>
+        <Children>
+          <Label>
+            <ObjectName>DeckInfoLabel</ObjectName>
+            <Size>40f,-1me</Size>
+            <Text>BPM</Text>
+          </Label>
+          <NumberBpm>
+            <ObjectName>DeckInfoValue</ObjectName>
+            <SizePolicy>me,me</SizePolicy>
+            <Group><Variable name="group"/></Group>
+            <Alignment>right</Alignment>
+            <NumberOfDigits>2</NumberOfDigits>
+            <Connection>
+              <ConfigKey><Variable name="group"/>,visual_bpm</ConfigKey>
+            </Connection>
+          </NumberBpm>
+        </Children>
+      </WidgetGroup>
+      <WidgetGroup>
+        <ObjectName>DeckInfoRow</ObjectName>
+        <Layout>horizontal</Layout>
+        <SizePolicy>me,me</SizePolicy>
+        <Children>
+          <Label>
+            <ObjectName>DeckInfoLabel</ObjectName>
+            <Size>40f,-1me</Size>
+            <Text>REMAIN</Text>
+          </Label>
+          <NumberPos>
+            <ObjectName>DeckInfoValue</ObjectName>
+            <TooltipId>track_time</TooltipId>
+            <SizePolicy>me,me</SizePolicy>
+            <Alignment>right</Alignment>
+            <Group><Variable name="group"/></Group>
+          </NumberPos>
+        </Children>
+      </WidgetGroup>
+    </Children>
+  </WidgetGroup>
+</Template>

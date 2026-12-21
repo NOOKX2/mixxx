@@ -1,0 +1,122 @@
+<!DOCTYPE template>
+<!--
+  Description:
+    Center mixer: AUDIO/VIDEO header, faders, EQ, master meter, headphone cue and crossfader.
+-->
+<Template>
+  <WidgetGroup>
+    <ObjectName>Mixer</ObjectName>
+    <Layout>vertical</Layout>
+    <Size>224f,-1min</Size>
+    <Children>
+      <WidgetGroup>
+        <ObjectName>MixerHeader</ObjectName>
+        <Layout>horizontal</Layout>
+        <SizePolicy>me,f</SizePolicy>
+        <MinimumSize>-1,40</MinimumSize>
+        <MaximumSize>-1,40</MaximumSize>
+        <Children>
+          <Label><ObjectName>MixerTabActive</ObjectName><SizePolicy>me,me</SizePolicy><Text>AUDIO</Text><Alignment>center</Alignment></Label>
+          <Label><ObjectName>MixerTab</ObjectName><SizePolicy>me,me</SizePolicy><Text>VIDEO</Text><Alignment>center</Alignment></Label>
+        </Children>
+      </WidgetGroup>
+
+      <WidgetGroup>
+        <ObjectName>MixerBody</ObjectName>
+        <Layout>horizontal</Layout>
+        <SizePolicy>me,me</SizePolicy>
+        <Children>
+          <Template src="skin:mixer_channel.xml">
+            <SetVariable name="i">1</SetVariable><SetVariable name="vu">vu_blue</SetVariable>
+          </Template>
+
+          <WidgetGroup>
+            <ObjectName>MixerCenter</ObjectName>
+            <Layout>horizontal</Layout>
+            <SizePolicy>me,me</SizePolicy>
+            <Children>
+              <Template src="skin:mixer_eq.xml"><SetVariable name="i">1</SetVariable></Template>
+
+              <WidgetGroup>
+                <ObjectName>MasterMeter</ObjectName>
+                <Layout>vertical</Layout>
+                <Size>24f,-1me</Size>
+                <Children>
+                  <WidgetGroup>
+                    <Layout>horizontal</Layout>
+                    <SizePolicy>me,me</SizePolicy>
+                    <Children>
+                      <WidgetGroup><Size>0me,1f</Size></WidgetGroup>
+                      <VuMeter>
+                        <TooltipId>main_VuMeterL</TooltipId>
+                        <Size>6f,-1me</Size>
+                        <PathBack scalemode="STRETCH">image/vu_master_bg.svg</PathBack>
+                        <PathVu scalemode="STRETCH">image/vu_master.svg</PathVu>
+                        <Horizontal>false</Horizontal>
+                        <PeakHoldSize>3</PeakHoldSize>
+                        <PeakHoldTime>500</PeakHoldTime>
+                        <PeakFallTime>40</PeakFallTime>
+                        <PeakFallStep>2</PeakFallStep>
+                        <Connection><ConfigKey>[Main],vu_meter_left</ConfigKey></Connection>
+                      </VuMeter>
+                      <WidgetGroup><Size>3f,1f</Size></WidgetGroup>
+                      <VuMeter>
+                        <TooltipId>main_VuMeterR</TooltipId>
+                        <Size>6f,-1me</Size>
+                        <PathBack scalemode="STRETCH">image/vu_master_bg.svg</PathBack>
+                        <PathVu scalemode="STRETCH">image/vu_master.svg</PathVu>
+                        <Horizontal>false</Horizontal>
+                        <PeakHoldSize>3</PeakHoldSize>
+                        <PeakHoldTime>500</PeakHoldTime>
+                        <PeakFallTime>40</PeakFallTime>
+                        <PeakFallStep>2</PeakFallStep>
+                        <Connection><ConfigKey>[Main],vu_meter_right</ConfigKey></Connection>
+                      </VuMeter>
+                      <WidgetGroup><Size>0me,1f</Size></WidgetGroup>
+                    </Children>
+                  </WidgetGroup>
+                  <Label><ObjectName>KnobLabel</ObjectName><Text>MIX</Text><Alignment>center</Alignment></Label>
+                  <KnobComposed>
+                    <TooltipId>headMix</TooltipId>
+                    <Size>26f,26f</Size>
+                    <Knob>image/knob.svg</Knob>
+                    <BackPath>image/knob_bg.svg</BackPath>
+                    <MinAngle>-135</MinAngle>
+                    <MaxAngle>135</MaxAngle>
+                    <Connection><ConfigKey>[Master],headMix</ConfigKey></Connection>
+                  </KnobComposed>
+                </Children>
+              </WidgetGroup>
+
+              <Template src="skin:mixer_eq.xml"><SetVariable name="i">2</SetVariable></Template>
+            </Children>
+          </WidgetGroup>
+
+          <Template src="skin:mixer_channel.xml">
+            <SetVariable name="i">2</SetVariable><SetVariable name="vu">vu_red</SetVariable>
+          </Template>
+        </Children>
+      </WidgetGroup>
+
+      <WidgetGroup>
+        <ObjectName>CrossfaderRow</ObjectName>
+        <Layout>horizontal</Layout>
+        <SizePolicy>me,f</SizePolicy>
+        <MinimumSize>-1,34</MinimumSize>
+        <MaximumSize>-1,34</MaximumSize>
+        <Children>
+          <Label><ObjectName>XfaderLabel</ObjectName><Size>18f,-1me</Size><Text>A</Text><Alignment>center</Alignment></Label>
+          <SliderComposed>
+            <TooltipId>crossfader</TooltipId>
+            <Size>-1me,30f</Size>
+            <Slider scalemode="STRETCH">image/xfader.svg</Slider>
+            <Handle scalemode="STRETCH_ASPECT">image/xfader_handle.svg</Handle>
+            <Horizontal>true</Horizontal>
+            <Connection><ConfigKey>[Master],crossfader</ConfigKey></Connection>
+          </SliderComposed>
+          <Label><ObjectName>XfaderLabel</ObjectName><Size>18f,-1me</Size><Text>B</Text><Alignment>center</Alignment></Label>
+        </Children>
+      </WidgetGroup>
+    </Children>
+  </WidgetGroup>
+</Template>

@@ -1,0 +1,27 @@
+<!DOCTYPE template>
+<!--
+  Description:
+    An icon button bound to a single control.
+  Variables:
+    ObjectName, Size, icon, control
+-->
+<Template>
+  <PushButton>
+    <ObjectName><Variable name="ObjectName"/></ObjectName>
+    <Size><Variable name="Size"/></Size>
+    <NumberStates>2</NumberStates>
+    <State>
+      <Number>0</Number>
+      <Pressed scalemode="STRETCH_ASPECT"><Variable name="icon"/></Pressed>
+      <Unpressed scalemode="STRETCH_ASPECT"><Variable name="icon"/></Unpressed>
+    </State>
+    <State>
+      <Number>1</Number>
+      <Pressed scalemode="STRETCH_ASPECT"><Variable name="icon"/></Pressed>
+      <Unpressed scalemode="STRETCH_ASPECT"><Variable name="icon"/></Unpressed>
+    </State>
+    <Connection>
+      <ConfigKey><Variable name="control"/></ConfigKey>
+    </Connection>
+  </PushButton>
+</Template>

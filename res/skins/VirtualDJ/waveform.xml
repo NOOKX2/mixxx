@@ -1,0 +1,65 @@
+<!DOCTYPE template>
+<!--
+  Description:
+    Scrolling waveform for one deck.
+  Variables:
+    i: deck number
+    DeckColor: accent color
+-->
+<Template>
+  <SetVariable name="group">[Channel<Variable name="i"/>]</SetVariable>
+  <Visual>
+    <ObjectName>Waveform<Variable name="i"/></ObjectName>
+    <TooltipId>waveform_display</TooltipId>
+    <Group><Variable name="group"/></Group>
+    <SizePolicy>me,me</SizePolicy>
+    <BgColor>#000000</BgColor>
+    <SignalHighColor></SignalHighColor>
+    <SignalMidColor></SignalMidColor>
+    <SignalLowColor></SignalLowColor>
+    <SignalRGBHighColor></SignalRGBHighColor>
+    <SignalRGBMidColor></SignalRGBMidColor>
+    <SignalRGBLowColor></SignalRGBLowColor>
+    <SignalColor><Variable name="DeckColor"/></SignalColor>
+    <BeatColor>#5a5a5a</BeatColor>
+    <PlayPosColor>#ffffff</PlayPosColor>
+    <EndOfTrackColor>#e0353a</EndOfTrackColor>
+    <AxesColor></AxesColor>
+    <DefaultMark>
+      <Align>top</Align>
+      <Color>#2f9fe0</Color>
+      <TextColor>#ffffff</TextColor>
+      <Text> %1 </Text>
+    </DefaultMark>
+    <Mark>
+      <Control>cue_point</Control>
+      <Text>CUE</Text>
+      <Align>bottom</Align>
+      <Color>#e0353a</Color>
+      <TextColor>#ffffff</TextColor>
+    </Mark>
+    <MarkRange>
+      <StartControl>loop_start_position</StartControl>
+      <EndControl>loop_end_position</EndControl>
+      <EnabledControl>loop_enabled</EnabledControl>
+      <Color>#2f9fe0</Color>
+      <Opacity>0.35</Opacity>
+      <DisabledColor>#ffffff</DisabledColor>
+      <DisabledOpacity>0.15</DisabledOpacity>
+    </MarkRange>
+    <Mark>
+      <Control>loop_start_position</Control>
+      <Text>IN</Text>
+      <Align>bottom</Align>
+      <Color>#2f9fe0</Color>
+      <TextColor>#ffffff</TextColor>
+    </Mark>
+    <Mark>
+      <Control>loop_end_position</Control>
+      <Text>OUT</Text>
+      <Align>bottom</Align>
+      <Color>#2f9fe0</Color>
+      <TextColor>#ffffff</TextColor>
+    </Mark>
+  </Visual>
+</Template>

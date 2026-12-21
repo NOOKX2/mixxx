@@ -1,0 +1,30 @@
+<!DOCTYPE template>
+<!--
+  Description:
+    A text button whose left click and lit state use different controls.
+  Variables:
+    ObjectName, Size, text, left, display
+-->
+<Template>
+  <PushButton>
+    <ObjectName><Variable name="ObjectName"/></ObjectName>
+    <Size><Variable name="Size"/></Size>
+    <NumberStates>2</NumberStates>
+    <State>
+      <Number>0</Number>
+      <Text><Variable name="text"/></Text>
+    </State>
+    <State>
+      <Number>1</Number>
+      <Text><Variable name="text"/></Text>
+    </State>
+    <Connection>
+      <ConfigKey><Variable name="left"/></ConfigKey>
+      <ButtonState>LeftButton</ButtonState>
+    </Connection>
+    <Connection>
+      <ConfigKey><Variable name="display"/></ConfigKey>
+      <ConnectValueFromWidget>false</ConnectValueFromWidget>
+    </Connection>
+  </PushButton>
+</Template>

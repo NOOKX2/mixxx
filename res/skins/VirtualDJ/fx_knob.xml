@@ -1,0 +1,56 @@
+<!DOCTYPE template>
+<!--
+  Description:
+    Deck FX knob: meta knob of one effect slot, with an on/off dot and the effect name.
+  Variables:
+    i: deck number (= effect unit number)
+    fx: effect slot number
+-->
+<Template>
+  <SetVariable name="fxgroup">[EffectRack1_EffectUnit<Variable name="i"/>_Effect<Variable name="fx"/>]</SetVariable>
+  <WidgetGroup>
+    <ObjectName>KnobBox</ObjectName>
+    <Layout>vertical</Layout>
+    <SizePolicy>me,min</SizePolicy>
+    <Children>
+      <EffectMetaKnob>
+        <Size>38f,38f</Size>
+        <Knob>image/knob.svg</Knob>
+        <BackPath>image/knob_bg.svg</BackPath>
+        <MinAngle>-135</MinAngle>
+        <MaxAngle>135</MaxAngle>
+        <EffectRack>1</EffectRack>
+        <EffectUnit><Variable name="i"/></EffectUnit>
+        <Effect><Variable name="fx"/></Effect>
+        <Connection>
+          <ConfigKey><Variable name="fxgroup"/>,meta</ConfigKey>
+        </Connection>
+      </EffectMetaKnob>
+      <WidgetGroup>
+        <Layout>horizontal</Layout>
+        <SizePolicy>me,min</SizePolicy>
+        <Children>
+          <PushButton>
+            <ObjectName>FxOnDot</ObjectName>
+            <Size>8f,8f</Size>
+            <NumberStates>2</NumberStates>
+            <State><Number>0</Number></State>
+            <State><Number>1</Number></State>
+            <Connection>
+              <ConfigKey><Variable name="fxgroup"/>,enabled</ConfigKey>
+            </Connection>
+          </PushButton>
+          <EffectName>
+            <ObjectName>KnobLabel</ObjectName>
+            <SizePolicy>me,min</SizePolicy>
+            <MinimumSize>10,-1</MinimumSize>
+            <EffectRack>1</EffectRack>
+            <EffectUnit><Variable name="i"/></EffectUnit>
+            <Effect><Variable name="fx"/></Effect>
+            <Elide>right</Elide>
+          </EffectName>
+        </Children>
+      </WidgetGroup>
+    </Children>
+  </WidgetGroup>
+</Template>

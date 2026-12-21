@@ -1,0 +1,93 @@
+<!DOCTYPE template>
+<!--
+  Description:
+    Track title (or "drag a song" hint) and a thin overview strip.
+  Variables:
+    i, align (left|right), DeckColor
+-->
+<Template>
+  <SetVariable name="group">[Channel<Variable name="i"/>]</SetVariable>
+  <WidgetGroup>
+    <ObjectName>DeckTitleBox</ObjectName>
+    <Layout>vertical</Layout>
+    <SizePolicy>me,me</SizePolicy>
+    <Children>
+      <WidgetGroup>
+        <Layout>horizontal</Layout>
+        <SizePolicy>me,min</SizePolicy>
+        <Children>
+          <TrackProperty>
+            <ObjectName>DeckTitle</ObjectName>
+            <TooltipId>track_title</TooltipId>
+            <SizePolicy>me,min</SizePolicy>
+            <MinimumSize>1,-1</MinimumSize>
+            <Property>titleInfo</Property>
+            <Group><Variable name="group"/></Group>
+            <Elide>right</Elide>
+            <Alignment><Variable name="align"/></Alignment>
+            <Connection>
+              <ConfigKey><Variable name="group"/>,track_loaded</ConfigKey>
+              <BindProperty>visible</BindProperty>
+            </Connection>
+          </TrackProperty>
+          <Label>
+            <ObjectName>DeckTitle</ObjectName>
+            <SizePolicy>me,min</SizePolicy>
+            <Text>Drag a song on this deck to load it</Text>
+            <Alignment><Variable name="align"/></Alignment>
+            <Connection>
+              <ConfigKey><Variable name="group"/>,track_loaded</ConfigKey>
+              <Transform><Not/></Transform>
+              <BindProperty>visible</BindProperty>
+            </Connection>
+          </Label>
+        </Children>
+      </WidgetGroup>
+
+      <Overview>
+        <ObjectName>DeckOverview</ObjectName>
+        <TooltipId>waveform_overview</TooltipId>
+        <Group><Variable name="group"/></Group>
+        <SizePolicy>me,f</SizePolicy>
+        <MinimumSize>-1,12</MinimumSize>
+        <MaximumSize>-1,12</MaximumSize>
+        <BgColor>#0b0b0b</BgColor>
+        <PlayedOverlayColor>#a0000000</PlayedOverlayColor>
+        <SignalHighColor></SignalHighColor>
+        <SignalMidColor></SignalMidColor>
+        <SignalLowColor></SignalLowColor>
+        <SignalRGBHighColor></SignalRGBHighColor>
+        <SignalRGBMidColor></SignalRGBMidColor>
+        <SignalRGBLowColor></SignalRGBLowColor>
+        <SignalColor><Variable name="DeckColor"/></SignalColor>
+        <PlayPosColor>#ffffff</PlayPosColor>
+        <DefaultMark>
+          <Align>bottom|right</Align>
+          <Color>#2f9fe0</Color>
+          <TextColor>#ffffff</TextColor>
+          <Text></Text>
+        </DefaultMark>
+        <Mark>
+          <Control>cue_point</Control>
+          <Align>top|right</Align>
+          <Color>#e0353a</Color>
+          <TextColor>#ffffff</TextColor>
+          <Text></Text>
+        </Mark>
+        <MarkRange>
+          <StartControl>loop_start_position</StartControl>
+          <EndControl>loop_end_position</EndControl>
+          <EnabledControl>loop_enabled</EnabledControl>
+          <Color>#2f9fe0</Color>
+          <Opacity>0.6</Opacity>
+          <DisabledColor>#ffffff</DisabledColor>
+          <DisabledOpacity>0.3</DisabledOpacity>
+        </MarkRange>
+        <Connection>
+          <ConfigKey><Variable name="group"/>,playposition</ConfigKey>
+          <EmitOnDownPress>false</EmitOnDownPress>
+        </Connection>
+      </Overview>
+    </Children>
+  </WidgetGroup>
+</Template>

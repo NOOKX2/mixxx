@@ -1,0 +1,194 @@
+<!DOCTYPE template>
+<!--
+  Description:
+    Outer deck panel: PADS (hot cues / rolls / jumps / sampler), FX knobs and LOOP.
+  Variables:
+    i: deck number
+    s1..s4: sampler numbers for the SAMPLER pad page
+-->
+<Template>
+  <SetVariable name="group">[Channel<Variable name="i"/>]</SetVariable>
+  <SetVariable name="modekey">[VDJ],pads<Variable name="i"/>_mode</SetVariable>
+  <WidgetGroup>
+    <ObjectName>PadsPanel</ObjectName>
+    <Layout>vertical</Layout>
+    <SizePolicy>me,me</SizePolicy>
+    <MinimumSize>210,-1</MinimumSize>
+    <MaximumSize>320,-1</MaximumSize>
+    <Children>
+
+      <Label><ObjectName>SectionLabel</ObjectName><Text>PADS</Text><Alignment>center</Alignment></Label>
+
+      <WidgetGroup>
+        <ObjectName>PadTabs</ObjectName>
+        <Layout>horizontal</Layout>
+        <SizePolicy>me,min</SizePolicy>
+        <Children>
+          <Template src="skin:pad_tab.xml"><SetVariable name="mode">0</SetVariable><SetVariable name="text">HOTCUES</SetVariable></Template>
+          <Template src="skin:pad_tab.xml"><SetVariable name="mode">1</SetVariable><SetVariable name="text">ROLLS</SetVariable></Template>
+          <Template src="skin:pad_tab.xml"><SetVariable name="mode">2</SetVariable><SetVariable name="text">JUMP</SetVariable></Template>
+          <Template src="skin:pad_tab.xml"><SetVariable name="mode">3</SetVariable><SetVariable name="text">SAMPLER</SetVariable></Template>
+        </Children>
+      </WidgetGroup>
+
+      <!-- Hot cues -->
+      <WidgetGroup>
+        <ObjectName>PadRow</ObjectName>
+        <Layout>horizontal</Layout>
+        <SizePolicy>me,min</SizePolicy>
+        <Children>
+          <Template src="skin:pad_hotcue.xml"><SetVariable name="hotcue">1</SetVariable></Template>
+          <Template src="skin:pad_hotcue.xml"><SetVariable name="hotcue">2</SetVariable></Template>
+          <Template src="skin:pad_hotcue.xml"><SetVariable name="hotcue">3</SetVariable></Template>
+          <Template src="skin:pad_hotcue.xml"><SetVariable name="hotcue">4</SetVariable></Template>
+        </Children>
+        <Connection>
+          <ConfigKey persist="true"><Variable name="modekey"/></ConfigKey>
+          <Transform><IsEqual>0</IsEqual></Transform>
+          <BindProperty>visible</BindProperty>
+        </Connection>
+      </WidgetGroup>
+
+      <!-- Loop rolls -->
+      <WidgetGroup>
+        <ObjectName>PadRow</ObjectName>
+        <Layout>horizontal</Layout>
+        <SizePolicy>me,min</SizePolicy>
+        <Children>
+          <Template src="skin:btn.xml">
+            <SetVariable name="ObjectName">Pad</SetVariable><SetVariable name="Size">-1me,34f</SetVariable>
+            <SetVariable name="text">Roll 1/4</SetVariable>
+            <SetVariable name="control"><Variable name="group"/>,beatlooproll_0.25_activate</SetVariable>
+          </Template>
+          <Template src="skin:btn.xml">
+            <SetVariable name="ObjectName">Pad</SetVariable><SetVariable name="Size">-1me,34f</SetVariable>
+            <SetVariable name="text">Roll 1/2</SetVariable>
+            <SetVariable name="control"><Variable name="group"/>,beatlooproll_0.5_activate</SetVariable>
+          </Template>
+          <Template src="skin:btn.xml">
+            <SetVariable name="ObjectName">Pad</SetVariable><SetVariable name="Size">-1me,34f</SetVariable>
+            <SetVariable name="text">Roll 1</SetVariable>
+            <SetVariable name="control"><Variable name="group"/>,beatlooproll_1_activate</SetVariable>
+          </Template>
+          <Template src="skin:btn.xml">
+            <SetVariable name="ObjectName">Pad</SetVariable><SetVariable name="Size">-1me,34f</SetVariable>
+            <SetVariable name="text">Roll 2</SetVariable>
+            <SetVariable name="control"><Variable name="group"/>,beatlooproll_2_activate</SetVariable>
+          </Template>
+        </Children>
+        <Connection>
+          <ConfigKey persist="true"><Variable name="modekey"/></ConfigKey>
+          <Transform><IsEqual>1</IsEqual></Transform>
+          <BindProperty>visible</BindProperty>
+        </Connection>
+      </WidgetGroup>
+
+      <!-- Beat jumps -->
+      <WidgetGroup>
+        <ObjectName>PadRow</ObjectName>
+        <Layout>horizontal</Layout>
+        <SizePolicy>me,min</SizePolicy>
+        <Children>
+          <Template src="skin:btn.xml">
+            <SetVariable name="ObjectName">Pad</SetVariable><SetVariable name="Size">-1me,34f</SetVariable>
+            <SetVariable name="text">◀◀ 4</SetVariable>
+            <SetVariable name="control"><Variable name="group"/>,beatjump_4_backward</SetVariable>
+          </Template>
+          <Template src="skin:btn.xml">
+            <SetVariable name="ObjectName">Pad</SetVariable><SetVariable name="Size">-1me,34f</SetVariable>
+            <SetVariable name="text">◀ 1</SetVariable>
+            <SetVariable name="control"><Variable name="group"/>,beatjump_1_backward</SetVariable>
+          </Template>
+          <Template src="skin:btn.xml">
+            <SetVariable name="ObjectName">Pad</SetVariable><SetVariable name="Size">-1me,34f</SetVariable>
+            <SetVariable name="text">1 ▶</SetVariable>
+            <SetVariable name="control"><Variable name="group"/>,beatjump_1_forward</SetVariable>
+          </Template>
+          <Template src="skin:btn.xml">
+            <SetVariable name="ObjectName">Pad</SetVariable><SetVariable name="Size">-1me,34f</SetVariable>
+            <SetVariable name="text">4 ▶▶</SetVariable>
+            <SetVariable name="control"><Variable name="group"/>,beatjump_4_forward</SetVariable>
+          </Template>
+        </Children>
+        <Connection>
+          <ConfigKey persist="true"><Variable name="modekey"/></ConfigKey>
+          <Transform><IsEqual>2</IsEqual></Transform>
+          <BindProperty>visible</BindProperty>
+        </Connection>
+      </WidgetGroup>
+
+      <!-- Sampler -->
+      <WidgetGroup>
+        <ObjectName>PadRow</ObjectName>
+        <Layout>horizontal</Layout>
+        <SizePolicy>me,min</SizePolicy>
+        <Children>
+          <Template src="skin:pad_sampler.xml"><SetVariable name="s"><Variable name="s1"/></SetVariable></Template>
+          <Template src="skin:pad_sampler.xml"><SetVariable name="s"><Variable name="s2"/></SetVariable></Template>
+          <Template src="skin:pad_sampler.xml"><SetVariable name="s"><Variable name="s3"/></SetVariable></Template>
+          <Template src="skin:pad_sampler.xml"><SetVariable name="s"><Variable name="s4"/></SetVariable></Template>
+        </Children>
+        <Connection>
+          <ConfigKey persist="true"><Variable name="modekey"/></ConfigKey>
+          <Transform><IsEqual>3</IsEqual></Transform>
+          <BindProperty>visible</BindProperty>
+        </Connection>
+      </WidgetGroup>
+
+      <Label><ObjectName>SectionLabel</ObjectName><Text>FX</Text><Alignment>center</Alignment></Label>
+
+      <WidgetGroup>
+        <ObjectName>FxRow</ObjectName>
+        <Layout>horizontal</Layout>
+        <SizePolicy>me,min</SizePolicy>
+        <Children>
+          <Template src="skin:knob.xml">
+            <SetVariable name="Size">38f,38f</SetVariable>
+            <SetVariable name="control">[QuickEffectRack1_<Variable name="group"/>],super1</SetVariable>
+            <SetVariable name="label">FILTER</SetVariable>
+          </Template>
+          <Template src="skin:fx_knob.xml"><SetVariable name="fx">1</SetVariable></Template>
+          <Template src="skin:fx_knob.xml"><SetVariable name="fx">2</SetVariable></Template>
+        </Children>
+      </WidgetGroup>
+
+      <Template src="skin:btn_display.xml">
+        <SetVariable name="ObjectName">SectionButton</SetVariable>
+        <SetVariable name="Size">-1me,16f</SetVariable>
+        <SetVariable name="text">LOOP</SetVariable>
+        <SetVariable name="left"><Variable name="group"/>,beatloop_activate</SetVariable>
+        <SetVariable name="display"><Variable name="group"/>,loop_enabled</SetVariable>
+      </Template>
+
+      <WidgetGroup>
+        <ObjectName>LoopRow</ObjectName>
+        <Layout>horizontal</Layout>
+        <SizePolicy>me,min</SizePolicy>
+        <Children>
+          <WidgetGroup><Size>0me,1f</Size></WidgetGroup>
+          <Template src="skin:btn.xml">
+            <SetVariable name="ObjectName">LoopArrow</SetVariable>
+            <SetVariable name="Size">36f,32f</SetVariable>
+            <SetVariable name="text">‹</SetVariable>
+            <SetVariable name="control"><Variable name="group"/>,loop_halve</SetVariable>
+          </Template>
+          <BeatSpinBox>
+            <ObjectName>LoopSize</ObjectName>
+            <TooltipId>beatloop_size</TooltipId>
+            <Size>76f,32f</Size>
+            <Group><Variable name="group"/></Group>
+            <Value><Variable name="group"/>,beatloop_size</Value>
+          </BeatSpinBox>
+          <Template src="skin:btn.xml">
+            <SetVariable name="ObjectName">LoopArrow</SetVariable>
+            <SetVariable name="Size">36f,32f</SetVariable>
+            <SetVariable name="text">›</SetVariable>
+            <SetVariable name="control"><Variable name="group"/>,loop_double</SetVariable>
+          </Template>
+          <WidgetGroup><Size>0me,1f</Size></WidgetGroup>
+        </Children>
+      </WidgetGroup>
+
+    </Children>
+  </WidgetGroup>
+</Template>

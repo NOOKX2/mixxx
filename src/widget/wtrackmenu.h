@@ -197,6 +197,7 @@ class WTrackMenu : public QMenu {
     // Library management
     void slotRemove();
     void slotHide();
+    void slotDelete();
     void slotUnhide();
     void slotPurge();
 
@@ -317,6 +318,7 @@ class WTrackMenu : public QMenu {
     parented_ptr<QAction> m_pAutoDJReplaceAct;
 
     // Remove from table
+    parented_ptr<QAction> m_pDeleteAct;
     parented_ptr<QAction> m_pRemoveAct;
     parented_ptr<QAction> m_pRemovePlaylistAct;
     parented_ptr<QAction> m_pRemoveCrateAct;

@@ -1,0 +1,65 @@
+<!DOCTYPE template>
+<!--
+  Description:
+    Turntable with the CUE / PLAY / SYNC transport row below it.
+  Variables:
+    i: deck number
+-->
+<Template>
+  <SetVariable name="group">[Channel<Variable name="i"/>]</SetVariable>
+  <WidgetGroup>
+    <ObjectName>PlatterColumn</ObjectName>
+    <Layout>vertical</Layout>
+    <SizePolicy>min,min</SizePolicy>
+    <Children>
+      <WidgetGroup>
+        <Layout>horizontal</Layout>
+        <SizePolicy>min,min</SizePolicy>
+        <Children>
+          <WidgetGroup><Size>0me,1f</Size></WidgetGroup>
+          <Spinny>
+            <TooltipId>spinny</TooltipId>
+            <ObjectName>Spinny<Variable name="i"/></ObjectName>
+            <Size>156f,156f</Size>
+            <Group><Variable name="group"/></Group>
+            <PathBackground scalemode="STRETCH">image/spinny_bg.svg</PathBackground>
+            <PathForeground scalemode="STRETCH">image/spinny_fg.svg</PathForeground>
+            <PathGhost scalemode="STRETCH">image/spinny_ghost.svg</PathGhost>
+            <ShowCover>false</ShowCover>
+          </Spinny>
+          <WidgetGroup><Size>0me,1f</Size></WidgetGroup>
+        </Children>
+      </WidgetGroup>
+
+      <WidgetGroup>
+        <ObjectName>TransportRow</ObjectName>
+        <Layout>horizontal</Layout>
+        <SizePolicy>me,min</SizePolicy>
+        <Children>
+          <WidgetGroup><Size>0me,1f</Size></WidgetGroup>
+          <Template src="skin:btn_display.xml">
+            <SetVariable name="ObjectName">CueButton</SetVariable>
+            <SetVariable name="Size">48f,30f</SetVariable>
+            <SetVariable name="text">CUE</SetVariable>
+            <SetVariable name="left"><Variable name="group"/>,cue_default</SetVariable>
+            <SetVariable name="display"><Variable name="group"/>,cue_indicator</SetVariable>
+          </Template>
+          <Template src="skin:btn_display.xml">
+            <SetVariable name="ObjectName">PlayButton</SetVariable>
+            <SetVariable name="Size">48f,30f</SetVariable>
+            <SetVariable name="text">❚❚▶</SetVariable>
+            <SetVariable name="left"><Variable name="group"/>,play</SetVariable>
+            <SetVariable name="display"><Variable name="group"/>,play_indicator</SetVariable>
+          </Template>
+          <Template src="skin:btn.xml">
+            <SetVariable name="ObjectName">SyncButton</SetVariable>
+            <SetVariable name="Size">48f,30f</SetVariable>
+            <SetVariable name="text">SYNC</SetVariable>
+            <SetVariable name="control"><Variable name="group"/>,sync_enabled</SetVariable>
+          </Template>
+          <WidgetGroup><Size>0me,1f</Size></WidgetGroup>
+        </Children>
+      </WidgetGroup>
+    </Children>
+  </WidgetGroup>
+</Template>

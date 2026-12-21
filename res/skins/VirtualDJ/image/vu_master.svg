@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="8" height="100" viewBox="0 0 8 100" preserveAspectRatio="none">
+  <defs>
+    <pattern id="seg" width="8" height="5" patternUnits="userSpaceOnUse">
+      <rect width="8" height="3.5" fill="#fff"/>
+    </pattern>
+    <linearGradient id="g" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#2f9fe0"/>
+      <stop offset="0.7" stop-color="#2f9fe0"/>
+      <stop offset="0.85" stop-color="#e6c42a"/>
+      <stop offset="1" stop-color="#e0353a"/>
+    </linearGradient>
+    <mask id="m"><rect width="8" height="100" fill="url(#seg)"/></mask>
+  </defs>
+  <rect width="8" height="100" fill="url(#g)" mask="url(#m)"/>
+</svg>

@@ -1,0 +1,28 @@
+<!DOCTYPE template>
+<!--
+  Description:
+    Full-width black waveform strip above the decks (deck A on top, deck B below).
+-->
+<Template>
+  <WidgetGroup>
+    <ObjectName>WaveformStrip</ObjectName>
+    <Layout>vertical</Layout>
+    <SizePolicy>me,f</SizePolicy>
+    <MinimumSize>-1,92</MinimumSize>
+    <MaximumSize>-1,92</MaximumSize>
+    <Children>
+      <Template src="skin:waveform.xml">
+        <SetVariable name="i">1</SetVariable>
+        <SetVariable name="DeckColor"><Variable name="DeckAColor"/></SetVariable>
+      </Template>
+      <Template src="skin:waveform.xml">
+        <SetVariable name="i">2</SetVariable>
+        <SetVariable name="DeckColor"><Variable name="DeckBColor"/></SetVariable>
+      </Template>
+    </Children>
+    <Connection>
+      <ConfigKey>[VDJ],show_waveform</ConfigKey>
+      <BindProperty>visible</BindProperty>
+    </Connection>
+  </WidgetGroup>
+</Template>

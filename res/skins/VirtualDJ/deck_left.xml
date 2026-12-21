@@ -1,0 +1,42 @@
+<!DOCTYPE template>
+<!--
+  Description:
+    Deck A: header (tab, title, BPM/REMAIN) over [pads | turntable | pitch].
+  Variables:
+    i, DeckLetter, DeckColor
+-->
+<Template>
+  <WidgetGroup>
+    <ObjectName>Deck<Variable name="i"/></ObjectName>
+    <Layout>vertical</Layout>
+    <SizePolicy>me,min</SizePolicy>
+    <Children>
+      <WidgetGroup>
+        <ObjectName>DeckHeader</ObjectName>
+        <Layout>horizontal</Layout>
+        <SizePolicy>me,f</SizePolicy>
+        <MinimumSize>-1,40</MinimumSize>
+        <MaximumSize>-1,40</MaximumSize>
+        <Children>
+          <Template src="skin:deck_tab.xml"/>
+          <Template src="skin:deck_title.xml"><SetVariable name="align">left</SetVariable></Template>
+          <Template src="skin:deck_info.xml"/>
+        </Children>
+      </WidgetGroup>
+      <WidgetGroup>
+        <ObjectName>DeckBody</ObjectName>
+        <Layout>horizontal</Layout>
+        <SizePolicy>me,min</SizePolicy>
+        <MinimumSize>-1,206</MinimumSize>
+        <Children>
+          <Template src="skin:deck_pads.xml">
+            <SetVariable name="s1">1</SetVariable><SetVariable name="s2">2</SetVariable>
+            <SetVariable name="s3">3</SetVariable><SetVariable name="s4">4</SetVariable>
+          </Template>
+          <Template src="skin:deck_platter.xml"/>
+          <Template src="skin:deck_pitch.xml"/>
+        </Children>
+      </WidgetGroup>
+    </Children>
+  </WidgetGroup>
+</Template>

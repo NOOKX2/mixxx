@@ -1,0 +1,652 @@
+/* VirtualDJ skin for Mixxx */
+
+/* ---------- Base ---------- */
+#Mixxx, WWidget, WLabel, QLabel {
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 10px;
+  color: #c8c8c8;
+}
+
+#Mixxx {
+  background-color: #1c1c1c;
+}
+
+WWidgetGroup {
+  background: transparent;
+}
+
+QToolTip {
+  background-color: #2b2b2b;
+  color: #e6e6e6;
+  border: 1px solid #555;
+  padding: 3px;
+}
+
+/* ---------- Top bar ---------- */
+#TopBar {
+  background-color: #2a2a2a;
+  border-bottom: 1px solid #111;
+  qproperty-layoutSpacing: 4;
+  qproperty-layoutContentsMargins: 0 4 0 4;
+}
+
+#TopPill {
+  background-color: #3a3a3a;
+  border: 1px solid #4a4a4a;
+  border-radius: 3px;
+  color: #bdbdbd;
+  font-size: 9px;
+  font-weight: bold;
+}
+#TopPill[value="1"] { color: #e6c42a; }
+#TopPill[value="2"] { color: #ffffff; background-color: #b8282d; border-color: #e0353a; }
+
+#TopLabel {
+  color: #8a8a8a;
+  font-size: 9px;
+  font-weight: bold;
+  padding-right: 6px;
+}
+
+#LayoutSelect {
+  background-color: #3a3a3a;
+  border: 1px solid #4a4a4a;
+  border-radius: 2px;
+  color: #d8d8d8;
+  font-size: 9px;
+  font-weight: bold;
+  text-align: left;
+  padding-left: 4px;
+}
+
+#LayoutGrid, #TopIcon {
+  background-color: transparent;
+  border: none;
+}
+#LayoutGrid[value="0"] { background-color: #3a3a3a; border-radius: 2px; }
+#TopIcon[value="1"] { background-color: #2f9fe0; border-radius: 3px; }
+
+#TopGear {
+  background-color: #3a3a3a;
+  border: 1px solid #4a4a4a;
+  border-radius: 3px;
+  color: #d8d8d8;
+  font-size: 13px;
+}
+
+#Logo {
+  background-color: #d4161d;
+  border: 1px solid #ff3a40;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 900;
+  font-style: italic;
+}
+
+/* ---------- Waveforms ---------- */
+#WaveformStrip {
+  background-color: #000000;
+  border-bottom: 1px solid #2a2a2a;
+}
+
+/* ---------- Decks ---------- */
+#DeckRow {
+  background-color: #2b2b2b;
+  border-top: 1px solid #3a3a3a;
+  border-bottom: 2px solid #141414;
+  qproperty-layoutSpacing: 0;
+  qproperty-layoutContentsMargins: 6 6 6 4;
+}
+
+#Deck1, #Deck2 {
+  background-color: #2e2e2e;
+  border: 1px solid #1a1a1a;
+}
+
+#DeckHeader {
+  background-color: #0a0a0a;
+  border-bottom: 1px solid #000;
+}
+
+#DeckTab1 {
+  background-color: #2f9fe0;
+  color: #0a0a0a;
+  font-size: 11px;
+  font-weight: bold;
+}
+#DeckTab2 {
+  background-color: #1a1a1a;
+  color: #e6e6e6;
+  font-size: 11px;
+  font-weight: bold;
+}
+
+#DeckTitleBox {
+  qproperty-layoutContentsMargins: 6 2 6 2;
+  qproperty-layoutSpacing: 2;
+}
+
+#DeckTitle {
+  color: #f0f0f0;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+#DeckInfoBox {
+  background-color: #0a0a0a;
+  border-left: 1px solid #2a2a2a;
+  border-right: 1px solid #2a2a2a;
+}
+#DeckInfoRow {
+  border-bottom: 1px solid #222;
+  qproperty-layoutContentsMargins: 4 0 4 0;
+}
+#DeckInfoLabel {
+  color: #8a8a8a;
+  font-size: 8px;
+}
+#DeckInfoValue {
+  color: #e6e6e6;
+  font-size: 11px;
+  font-weight: bold;
+}
+
+#DeckBody {
+  qproperty-layoutContentsMargins: 6 4 6 4;
+  qproperty-layoutSpacing: 6;
+}
+
+/* Pads / FX / Loop panel */
+#PadsPanel {
+  qproperty-layoutSpacing: 3;
+}
+
+#SectionLabel, #SectionButton {
+  color: #8a8a8a;
+  font-size: 8px;
+  font-weight: bold;
+}
+#SectionButton {
+  background: transparent;
+  border: none;
+}
+#SectionButton[value="1"] { color: #2f9fe0; }
+
+#PadTabs, #PadRow, #FxRow, #LoopRow, #TransportRow {
+  qproperty-layoutSpacing: 4;
+}
+
+#PadTab {
+  background-color: #3a3a3a;
+  border: 1px solid #4c4c4c;
+  border-radius: 2px;
+  color: #a8a8a8;
+  font-size: 9px;
+  font-weight: bold;
+}
+#PadTab[value="1"] {
+  background-color: #555555;
+  border-color: #7a7a7a;
+  color: #ffffff;
+}
+
+#Pad, #HotcuePad {
+  background-color: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 #3e3e3e, stop:1 #333333);
+  border: 1px solid #1a1a1a;
+  border-radius: 3px;
+  color: #c8c8c8;
+  font-size: 11px;
+}
+#Pad:hover, #HotcuePad:hover { border-color: #5a5a5a; }
+#Pad[value="1"], #Pad[pressed="true"] {
+  background-color: #2f9fe0;
+  color: #0a0a0a;
+}
+#HotcuePad[light="true"] { color: #0a0a0a; }
+#HotcuePad[dark="true"] { color: #ffffff; }
+
+#KnobBox {
+  qproperty-layoutSpacing: 1;
+}
+#KnobLabel, WEffectName {
+  color: #9a9a9a;
+  font-size: 8px;
+  qproperty-alignment: AlignCenter;
+}
+
+#FxOnDot {
+  background-color: #444;
+  border: 1px solid #222;
+  border-radius: 4px;
+}
+#FxOnDot[value="1"] { background-color: #2f9fe0; }
+
+#LoopArrow {
+  background-color: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 #444, stop:1 #363636);
+  border: 1px solid #1a1a1a;
+  border-radius: 3px;
+  color: #d8d8d8;
+  font-size: 18px;
+  font-weight: bold;
+}
+#LoopArrow[pressed="true"] { background-color: #2f9fe0; }
+
+WBeatSpinBox, #LoopSize {
+  background-color: #3a3a3a;
+  border: 1px solid #1a1a1a;
+  border-radius: 3px;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: bold;
+  qproperty-alignment: AlignCenter;
+  selection-background-color: #2f9fe0;
+}
+WBeatSpinBox::up-button, WBeatSpinBox::down-button {
+  width: 0px;
+  border: none;
+}
+
+/* Transport */
+#CueButton, #PlayButton, #SyncButton {
+  background-color: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 #474747, stop:1 #383838);
+  border: 1px solid #141414;
+  border-radius: 4px;
+  color: #e0e0e0;
+  font-size: 12px;
+  font-weight: bold;
+}
+#PlayButton { font-size: 13px; }
+#CueButton[value="1"] { color: #e6c42a; border-color: #e6c42a; }
+#PlayButton[value="1"] { color: #3fe07a; border-color: #3fe07a; }
+#SyncButton[value="1"] { color: #2f9fe0; border-color: #2f9fe0; }
+#SyncButton[value="2"] { color: #e6c42a; border-color: #e6c42a; }
+
+/* Pitch column */
+#PitchColumn {
+  qproperty-layoutSpacing: 3;
+}
+#MatchButton, #KeylockButton {
+  background-color: #3a3a3a;
+  border: 1px solid #1a1a1a;
+  border-radius: 3px;
+  color: #c8c8c8;
+  font-size: 10px;
+}
+#MatchButton[pressed="true"], #KeylockButton[value="1"] {
+  background-color: #2f9fe0;
+  color: #0a0a0a;
+}
+#RateText {
+  color: #8a8a8a;
+  font-size: 8px;
+}
+
+/* ---------- Mixer ---------- */
+#Mixer {
+  background-color: #2b2b2b;
+  qproperty-layoutContentsMargins: 6 0 6 0;
+}
+
+#MixerHeader {
+  qproperty-layoutSpacing: 0;
+}
+#MixerTabActive {
+  color: #d8d8d8;
+  font-size: 8px;
+  border-bottom: 1px solid #555;
+}
+#MixerTab {
+  color: #5a5a5a;
+  font-size: 8px;
+  border-bottom: 1px solid #333;
+}
+
+#MixerBody {
+  background-color: #262626;
+  border: 1px solid #1a1a1a;
+  qproperty-layoutContentsMargins: 2 4 2 4;
+}
+
+#EqColumn {
+  qproperty-layoutSpacing: 2;
+}
+
+#FaderColumn {
+  qproperty-layoutSpacing: 4;
+}
+
+#PflButton {
+  background-color: #3a3a3a;
+  border: 1px solid #1a1a1a;
+  border-radius: 3px;
+}
+#PflButton[value="1"] {
+  background-color: #2f9fe0;
+}
+
+#CrossfaderRow {
+  background-color: #262626;
+  border: 1px solid #1a1a1a;
+  border-top: none;
+  qproperty-layoutContentsMargins: 2 0 2 0;
+}
+#XfaderLabel {
+  color: #8a8a8a;
+  font-size: 9px;
+  font-weight: bold;
+}
+
+/* ---------- Library ---------- */
+#LibraryContainer {
+  background-color: #1c1c1c;
+}
+
+#IconStrip {
+  background-color: #262626;
+  border-right: 1px solid #111;
+  qproperty-layoutSpacing: 4;
+  qproperty-layoutContentsMargins: 2 4 2 4;
+}
+#StripButton {
+  background-color: #333;
+  border: 1px solid #1a1a1a;
+  border-radius: 2px;
+  color: #bdbdbd;
+  font-size: 11px;
+}
+#StripButton[value="1"] { background-color: #4a4a4a; color: #fff; }
+
+QSplitter::handle {
+  background-color: #111;
+}
+QSplitter::handle:horizontal { width: 3px; }
+
+WLibrarySidebar {
+  background-color: #1e1e1e;
+  color: #e0e0e0;
+  border: none;
+  font-size: 11px;
+  show-decoration-selected: 1;
+}
+WLibrarySidebar::item {
+  padding: 2px 0px;
+}
+WLibrarySidebar::item:selected {
+  background-color: #3a3a3a;
+  color: #ffffff;
+}
+WLibrarySidebar::branch:closed:has-children {
+  image: none;
+  border-image: none;
+}
+
+#SearchRow {
+  background-color: #262626;
+  border-bottom: 1px solid #111;
+  qproperty-layoutSpacing: 6;
+  qproperty-layoutContentsMargins: 4 2 4 2;
+}
+WSearchLineEdit {
+  background-color: #0f0f0f;
+  border: 1px solid #3a3a3a;
+  border-radius: 2px;
+  color: #e0e0e0;
+  padding: 1px 4px;
+  font-size: 11px;
+  selection-background-color: #2f9fe0;
+}
+WSearchLineEdit:focus {
+  border-color: #2f9fe0;
+}
+
+WTrackTableView, WLibraryTextBrowser, QTreeView, QTableView {
+  background-color: #1a1a1a;
+  alternate-background-color: #1f1f1f;
+  color: #d8d8d8;
+  gridline-color: #262626;
+  border: none;
+  font-size: 11px;
+  selection-background-color: #2f5f85;
+  selection-color: #ffffff;
+}
+WTrackTableView::item:selected {
+  background-color: #2f5f85;
+  color: #ffffff;
+}
+
+WTrackTableViewHeader, QHeaderView {
+  background-color: #2b2b2b;
+  border: none;
+}
+WTrackTableViewHeader::section, QHeaderView::section {
+  background-color: #2b2b2b;
+  color: #a8a8a8;
+  border: none;
+  border-right: 1px solid #1a1a1a;
+  border-bottom: 1px solid #111;
+  padding: 2px 4px;
+  font-size: 10px;
+}
+
+QScrollBar:vertical {
+  background: #1a1a1a;
+  width: 10px;
+  margin: 0;
+}
+QScrollBar:horizontal {
+  background: #1a1a1a;
+  height: 10px;
+  margin: 0;
+}
+QScrollBar::handle:vertical, QScrollBar::handle:horizontal {
+  background: #3e3e3e;
+  border-radius: 3px;
+  min-height: 20px;
+  min-width: 20px;
+}
+QScrollBar::add-line, QScrollBar::sub-line {
+  width: 0px;
+  height: 0px;
+}
+QScrollBar::add-page, QScrollBar::sub-page {
+  background: none;
+}
+
+/* Library sub-views (Auto DJ, recordings, analysis…) */
+WLibrary QPushButton, WLibrary QComboBox, WLibrary QSpinBox, WLibrary QLineEdit {
+  background-color: #333;
+  border: 1px solid #1a1a1a;
+  border-radius: 2px;
+  color: #d8d8d8;
+  padding: 2px 6px;
+}
+WLibrary QPushButton:checked {
+  background-color: #2f9fe0;
+  color: #0a0a0a;
+}
+WLibrary QLabel {
+  color: #c8c8c8;
+}
+
+/* Automix pane */
+#AutomixPane {
+  background-color: #1a1a1a;
+  border-left: 1px solid #111;
+}
+#AutomixHeader {
+  background-color: #262626;
+  border-bottom: 1px solid #111;
+  qproperty-layoutSpacing: 3;
+  qproperty-layoutContentsMargins: 3 2 3 2;
+}
+#AutomixTitle {
+  color: #e6e6e6;
+  font-size: 12px;
+  font-weight: bold;
+  padding-left: 4px;
+}
+#AutomixToggle, #AutomixButton {
+  background-color: #333;
+  border: 1px solid #1a1a1a;
+  border-radius: 2px;
+  color: #d8d8d8;
+  font-size: 10px;
+}
+#AutomixToggle[value="1"] { background-color: #2f9fe0; color: #0a0a0a; }
+#AutomixButton[pressed="true"] { background-color: #2f9fe0; }
+
+#ListHeader {
+  background-color: #2b2b2b;
+  border-bottom: 1px solid #111;
+}
+#ListHeaderCell {
+  color: #a8a8a8;
+  font-size: 10px;
+  padding-left: 4px;
+  border-right: 1px solid #1a1a1a;
+}
+
+#SamplerList {
+  qproperty-layoutSpacing: 1;
+  qproperty-layoutContentsMargins: 2 2 2 2;
+}
+#SamplerRow {
+  qproperty-layoutSpacing: 4;
+}
+#SamplerPlay {
+  background-color: #333;
+  border: 1px solid #1a1a1a;
+  border-radius: 2px;
+  color: #a8a8a8;
+  font-size: 9px;
+}
+#SamplerPlay[value="1"] { background-color: #2f9fe0; color: #0a0a0a; }
+#SamplerTitle {
+  color: #d8d8d8;
+  font-size: 11px;
+}
+
+#BottomTabs {
+  background-color: #262626;
+  border-top: 1px solid #111;
+}
+#BottomTab, #BottomTabActive {
+  color: #8a8a8a;
+  font-size: 9px;
+  border-right: 1px solid #1a1a1a;
+}
+#BottomTabActive {
+  background-color: #3a3a3a;
+  color: #e6e6e6;
+}
+
+/* Info pane */
+#InfoPane {
+  background-color: #2b2b2b;
+  border-left: 1px solid #111;
+  qproperty-layoutContentsMargins: 6 4 6 4;
+  qproperty-layoutSpacing: 2;
+}
+#PreviewRow {
+  background-color: #1e1e1e;
+  border: 1px solid #111;
+  qproperty-layoutSpacing: 3;
+}
+#PreviewPlay {
+  background-color: #3a3a3a;
+  border: none;
+  color: #d8d8d8;
+  font-size: 9px;
+}
+#PreviewPlay[value="1"] { background-color: #2f9fe0; color: #0a0a0a; }
+
+#LibraryCoverArt {
+  background-color: #000000;
+  border: 1px solid #111;
+}
+
+WStarRating {
+  color: #6a6a6a;
+  background: transparent;
+}
+
+#InfoRow {
+  border-bottom: 1px solid #333;
+}
+#InfoCaption {
+  color: #c8c8c8;
+  font-size: 11px;
+}
+#InfoValue {
+  color: #e6e6e6;
+  font-size: 11px;
+}
+
+/* ---------- DFX Equalizer ---------- */
+#RightPaneTabs {
+  background-color: #181818;
+  qproperty-layoutSpacing: 2;
+  margin-top: 2px;
+}
+#RightPaneTab {
+  background-color: #242424;
+  border: 1px solid #353535;
+  color: #9e9e9e;
+  font-size: 10px;
+  font-weight: bold;
+}
+#RightPaneTab[value="1"] {
+  background-color: #363636;
+  border: 1px solid #b58d38;
+  color: #ffffff;
+}
+#DfxEqPanel {
+  background-color: #242424;
+  border: 1px solid #b58d38;
+  border-radius: 6px;
+  margin: 4px 2px 6px 2px;
+  padding: 4px 2px 4px 2px;
+}
+#DfxEqTitle {
+  color: #f0f0f0;
+  font-size: 11px;
+  font-weight: bold;
+}
+#DfxBandsRow {
+  qproperty-layoutSpacing: 1;
+}
+#DfxBandLabel {
+  color: #d8d8d8;
+  font-size: 9px;
+}
+#DfxEqFooter {
+  padding-top: 2px;
+}
+#DfxOnButton {
+  background-color: #3a3a3a;
+  border: 1px solid #555555;
+  border-radius: 9px;
+  color: #cccccc;
+  font-size: 10px;
+  font-weight: bold;
+}
+#DfxOnButton[value="1"] {
+  background-color: #2ea82e;
+  border: 1px solid #5be05b;
+  color: #ffffff;
+}
+#DfxResetButton {
+  background-color: #3a3a3a;
+  border: 1px solid #8a8a8a;
+  border-radius: 9px;
+  color: #e8e8e8;
+  font-size: 10px;
+  font-weight: bold;
+}
+#DfxResetButton:hover {
+  background-color: #4d4d4d;
+}
+#DfxResetButton[pressed="true"] {
+  background-color: #b58d38;
+  color: #111111;
+}

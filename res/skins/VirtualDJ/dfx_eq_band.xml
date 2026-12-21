@@ -1,0 +1,36 @@
+<!DOCTYPE template>
+<Template>
+  <WidgetGroup>
+    <ObjectName>DfxBand</ObjectName>
+    <Layout>vertical</Layout>
+    <SizePolicy>me,f</SizePolicy>
+    <MinimumSize>-1,134</MinimumSize>
+    <MaximumSize>-1,134</MaximumSize>
+    <Children>
+      <SliderComposed>
+        <ObjectName>DfxSlider</ObjectName>
+        <Size>22f,116f</Size>
+        <Slider>image/dfx_slider_v.svg</Slider>
+        <Handle>image/dfx_handle_v.svg</Handle>
+        <Horizontal>false</Horizontal>
+        <BarColor>#d4a23e</BarColor>
+        <BarWidth>4</BarWidth>
+        <BarMargins>11,11</BarMargins>
+        <BarAxisPos>11</BarAxisPos>
+        <BarUnipolar>true</BarUnipolar>
+        <BarRoundCaps>true</BarRoundCaps>
+        <Connection>
+          <ConfigKey>[OutputEffectRack_[Master]_Effect1],parameter<Variable name="n"/></ConfigKey>
+        </Connection>
+      </SliderComposed>
+      <Label>
+        <ObjectName>DfxBandLabel</ObjectName>
+        <SizePolicy>me,f</SizePolicy>
+        <MinimumSize>-1,14</MinimumSize>
+        <MaximumSize>-1,14</MaximumSize>
+        <Text><Variable name="label"/></Text>
+        <Alignment>center</Alignment>
+      </Label>
+    </Children>
+  </WidgetGroup>
+</Template>

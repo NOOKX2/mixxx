@@ -1,0 +1,56 @@
+<!DOCTYPE template>
+<!--
+  Description:
+    Match (tempo sync) button, pitch slider and key lock ("Mix Assist" spot).
+  Variables:
+    i: deck number
+-->
+<Template>
+  <SetVariable name="group">[Channel<Variable name="i"/>]</SetVariable>
+  <WidgetGroup>
+    <ObjectName>PitchColumn</ObjectName>
+    <Layout>vertical</Layout>
+    <Size>58f,-1me</Size>
+    <Children>
+      <Template src="skin:btn.xml">
+        <SetVariable name="ObjectName">MatchButton</SetVariable>
+        <SetVariable name="Size">50f,24f</SetVariable>
+        <SetVariable name="text">Match</SetVariable>
+        <SetVariable name="control"><Variable name="group"/>,beatsync_tempo</SetVariable>
+      </Template>
+      <WidgetGroup>
+        <Layout>horizontal</Layout>
+        <SizePolicy>me,me</SizePolicy>
+        <Children>
+          <WidgetGroup><Size>0me,1f</Size></WidgetGroup>
+          <SliderComposed>
+            <TooltipId>rate</TooltipId>
+            <Size>36f,-1me</Size>
+            <MinimumSize>36,120</MinimumSize>
+            <Slider scalemode="STRETCH">image/slider_v.svg</Slider>
+            <Handle scalemode="STRETCH_ASPECT">image/handle_v.svg</Handle>
+            <Horizontal>false</Horizontal>
+            <Connection>
+              <ConfigKey><Variable name="group"/>,rate</ConfigKey>
+            </Connection>
+          </SliderComposed>
+          <WidgetGroup><Size>0me,1f</Size></WidgetGroup>
+        </Children>
+      </WidgetGroup>
+      <NumberRate>
+        <ObjectName>RateText</ObjectName>
+        <TooltipId>rate_display</TooltipId>
+        <Size>-1me,14f</Size>
+        <Alignment>center</Alignment>
+        <Channel><Variable name="i"/></Channel>
+        <NumberOfDigits>1</NumberOfDigits>
+      </NumberRate>
+      <Template src="skin:btn.xml">
+        <SetVariable name="ObjectName">KeylockButton</SetVariable>
+        <SetVariable name="Size">50f,22f</SetVariable>
+        <SetVariable name="text">Key Lock</SetVariable>
+        <SetVariable name="control"><Variable name="group"/>,keylock</SetVariable>
+      </Template>
+    </Children>
+  </WidgetGroup>
+</Template>

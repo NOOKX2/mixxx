@@ -1,0 +1,33 @@
+<!DOCTYPE template>
+<!--
+  Description:
+    A knob with a caption underneath.
+  Variables:
+    control: full "[Group],key" of the control
+    label: caption text
+    Size: knob size
+-->
+<Template>
+  <WidgetGroup>
+    <ObjectName>KnobBox</ObjectName>
+    <Layout>vertical</Layout>
+    <SizePolicy>min,min</SizePolicy>
+    <Children>
+      <KnobComposed>
+        <Size><Variable name="Size"/></Size>
+        <Knob>image/knob.svg</Knob>
+        <BackPath>image/knob_bg.svg</BackPath>
+        <MinAngle>-135</MinAngle>
+        <MaxAngle>135</MaxAngle>
+        <Connection>
+          <ConfigKey><Variable name="control"/></ConfigKey>
+        </Connection>
+      </KnobComposed>
+      <Label>
+        <ObjectName>KnobLabel</ObjectName>
+        <Text><Variable name="label"/></Text>
+        <Alignment>center</Alignment>
+      </Label>
+    </Children>
+  </WidgetGroup>
+</Template>

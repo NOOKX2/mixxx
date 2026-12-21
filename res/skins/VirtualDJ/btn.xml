@@ -1,0 +1,25 @@
+<!DOCTYPE template>
+<!--
+  Description:
+    A text button bound to a single control (toggle or push, depending on the control).
+  Variables:
+    ObjectName, Size, text, control
+-->
+<Template>
+  <PushButton>
+    <ObjectName><Variable name="ObjectName"/></ObjectName>
+    <Size><Variable name="Size"/></Size>
+    <NumberStates>2</NumberStates>
+    <State>
+      <Number>0</Number>
+      <Text><Variable name="text"/></Text>
+    </State>
+    <State>
+      <Number>1</Number>
+      <Text><Variable name="text"/></Text>
+    </State>
+    <Connection>
+      <ConfigKey><Variable name="control"/></ConfigKey>
+    </Connection>
+  </PushButton>
+</Template>

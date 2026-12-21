@@ -1,0 +1,16 @@
+<!DOCTYPE template>
+<!--
+  Description:
+    Sampler pad: plays the sampler from its cue point, lit while playing.
+  Variables:
+    s: sampler number
+-->
+<Template>
+  <Template src="skin:btn_display.xml">
+    <SetVariable name="ObjectName">Pad</SetVariable>
+    <SetVariable name="Size">-1me,34f</SetVariable>
+    <SetVariable name="text">Sampler <Variable name="s"/></SetVariable>
+    <SetVariable name="left">[Sampler<Variable name="s"/>],cue_gotoandplay</SetVariable>
+    <SetVariable name="display">[Sampler<Variable name="s"/>],play_indicator</SetVariable>
+  </Template>
+</Template>

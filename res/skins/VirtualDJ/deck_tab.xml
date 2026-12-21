@@ -1,0 +1,15 @@
+<!DOCTYPE template>
+<!--
+  Description:
+    Colored deck letter tab at the outer edge of the deck header.
+  Variables:
+    i, DeckLetter
+-->
+<Template>
+  <Label>
+    <ObjectName>DeckTab<Variable name="i"/></ObjectName>
+    <Size>18f,-1me</Size>
+    <Text><Variable name="DeckLetter"/></Text>
+    <Alignment>center</Alignment>
+  </Label>
+</Template>

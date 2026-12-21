@@ -1,0 +1,83 @@
+<!DOCTYPE skin>
+<skin>
+  <manifest>
+    <title>VirtualDJ</title>
+    <author>Mixxx community</author>
+    <version>2.6.0.01</version>
+    <description>A dark 2-deck skin with turntables, pads and a centered mixer, modeled after the VirtualDJ "Starter" layout.</description>
+    <language>en</language>
+    <license>Creative Commons Attribution, Share-Alike 3.0 Unported</license>
+    <attributes>
+      <attribute config_key="[App],num_decks">2</attribute>
+      <attribute config_key="[App],num_samplers">8</attribute>
+      <attribute config_key="[App],num_preview_decks">1</attribute>
+      <attribute persist="true" config_key="[VDJ],show_waveform">1</attribute>
+      <attribute persist="true" config_key="[VDJ],show_info">1</attribute>
+      <attribute persist="true" config_key="[VDJ],show_automix">1</attribute>
+      <attribute config_key="[Skin],show_maximized_library">0</attribute>
+      <attribute persist="true" config_key="[Skin],show_library_coverart">1</attribute>
+      <!-- Route effect unit 1 to deck A and unit 2 to deck B for the deck FX knobs -->
+      <attribute persist="false" config_key="[EffectRack1_EffectUnit1],group_[Channel1]_enable">1</attribute>
+      <attribute persist="false" config_key="[EffectRack1_EffectUnit2],group_[Channel2]_enable">1</attribute>
+      <attribute persist="false" config_key="[EffectRack1_EffectUnit1],group_[Channel2]_enable">0</attribute>
+      <attribute persist="false" config_key="[EffectRack1_EffectUnit2],group_[Channel1]_enable">0</attribute>
+    </attributes>
+  </manifest>
+
+  <ObjectName>Mixxx</ObjectName>
+  <Style src="skins:VirtualDJ/style.qss"
+         src-linux="skins:default-menu-styles-linux.qss"
+         src-windows="skins:default-menu-styles-windows.qss"/>
+  <Size>1280me,760me</Size>
+  <Layout>vertical</Layout>
+
+  <Children>
+    <SetVariable name="DeckAColor">#2f9fe0</SetVariable>
+    <SetVariable name="DeckBColor">#e0353a</SetVariable>
+
+    <Template src="skins:VirtualDJ/toolbar.xml"/>
+
+    <WidgetGroup>
+      <ObjectName>SkinBody</ObjectName>
+      <Layout>vertical</Layout>
+      <SizePolicy>me,me</SizePolicy>
+      <Children>
+
+        <WidgetGroup>
+          <Layout>vertical</Layout>
+          <SizePolicy>me,max</SizePolicy>
+          <Children>
+            <Template src="skins:VirtualDJ/waveforms.xml"/>
+
+            <WidgetGroup>
+              <ObjectName>DeckRow</ObjectName>
+              <Layout>horizontal</Layout>
+              <SizePolicy>me,max</SizePolicy>
+              <Children>
+                <Template src="skins:VirtualDJ/deck_left.xml">
+                  <SetVariable name="i">1</SetVariable>
+                  <SetVariable name="DeckLetter">A</SetVariable>
+                  <SetVariable name="DeckColor"><Variable name="DeckAColor"/></SetVariable>
+                </Template>
+                <Template src="skins:VirtualDJ/mixer.xml"/>
+                <Template src="skins:VirtualDJ/deck_right.xml">
+                  <SetVariable name="i">2</SetVariable>
+                  <SetVariable name="DeckLetter">B</SetVariable>
+                  <SetVariable name="DeckColor"><Variable name="DeckBColor"/></SetVariable>
+                </Template>
+              </Children>
+            </WidgetGroup>
+          </Children>
+          <Connection>
+            <ConfigKey>[Skin],show_maximized_library</ConfigKey>
+            <Transform><Not/></Transform>
+            <BindProperty>visible</BindProperty>
+          </Connection>
+        </WidgetGroup>
+
+        <Template src="skins:VirtualDJ/library.xml"/>
+
+      </Children>
+    </WidgetGroup>
+  </Children>
+</skin>

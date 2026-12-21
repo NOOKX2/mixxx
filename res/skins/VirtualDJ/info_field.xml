@@ -1,0 +1,31 @@
+<!DOCTYPE template>
+<!--
+  Description:
+    "Caption: value" row in the info panel, showing a property of the preview deck track.
+  Variables:
+    caption, property
+-->
+<Template>
+  <WidgetGroup>
+    <ObjectName>InfoRow</ObjectName>
+    <Layout>horizontal</Layout>
+    <SizePolicy>me,f</SizePolicy>
+    <MinimumSize>-1,24</MinimumSize>
+    <MaximumSize>-1,24</MaximumSize>
+    <Children>
+      <Label>
+        <ObjectName>InfoCaption</ObjectName>
+        <Size>72f,-1me</Size>
+        <Text><Variable name="caption"/></Text>
+      </Label>
+      <TrackProperty>
+        <ObjectName>InfoValue</ObjectName>
+        <SizePolicy>me,me</SizePolicy>
+        <MinimumSize>1,-1</MinimumSize>
+        <Property><Variable name="property"/></Property>
+        <Group>[PreviewDeck1]</Group>
+        <Elide>right</Elide>
+      </TrackProperty>
+    </Children>
+  </WidgetGroup>
+</Template>
