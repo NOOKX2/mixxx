@@ -164,7 +164,7 @@ SkinPointer SkinLoader::getConfiguredSkin() const {
 }
 
 QString SkinLoader::getDefaultSkinName() const {
-    return "LateNight";
+    return "VirtualDJ";
 }
 
 QWidget* SkinLoader::loadConfiguredSkin(QWidget* pParent,
