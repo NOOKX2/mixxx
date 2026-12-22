@@ -1,0 +1,42 @@
+<!DOCTYPE template>
+<!--
+  Description:
+    VoiceMeeter-style EQ knob: caption, knob, live value.
+  Variables:
+    label, control, ObjectName (for the value color)
+-->
+<Template>
+  <WidgetGroup>
+    <Layout>vertical</Layout>
+    <SizePolicy>me,f</SizePolicy>
+    <Children>
+      <Label><ObjectName>VmKnobLabel</ObjectName><Text><Variable name="label"/></Text><Alignment>center</Alignment></Label>
+      <WidgetGroup>
+        <Layout>horizontal</Layout>
+        <SizePolicy>me,f</SizePolicy>
+        <Children>
+          <WidgetGroup><Size>0me,1f</Size></WidgetGroup>
+          <KnobComposed>
+            <Size>24f,24f</Size>
+            <Knob>image/vm_knob.svg</Knob>
+            <BackPath>image/vm_knob_bg.svg</BackPath>
+            <MinAngle>-135</MinAngle>
+            <MaxAngle>135</MaxAngle>
+            <Connection>
+              <ConfigKey><Variable name="control"/></ConfigKey>
+            </Connection>
+          </KnobComposed>
+          <WidgetGroup><Size>0me,1f</Size></WidgetGroup>
+        </Children>
+      </WidgetGroup>
+      <Number>
+        <ObjectName><Variable name="ObjectName"/></ObjectName>
+        <NumberOfDigits>1</NumberOfDigits>
+        <Alignment>center</Alignment>
+        <Connection>
+          <ConfigKey><Variable name="control"/></ConfigKey>
+        </Connection>
+      </Number>
+    </Children>
+  </WidgetGroup>
+</Template>

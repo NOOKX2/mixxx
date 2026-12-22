@@ -1,0 +1,52 @@
+<!DOCTYPE template>
+<!--
+  Description:
+    Stereo LED VU meter pair (main left/right) with a dB scale.
+-->
+<Template>
+  <WidgetGroup>
+    <ObjectName>VmVuBox</ObjectName>
+    <Layout>horizontal</Layout>
+    <SizePolicy>f,f</SizePolicy>
+    <MinimumSize>46,40</MinimumSize>
+    <MaximumSize>46,40</MaximumSize>
+    <Children>
+      <VuMeter>
+        <Size>9f,36f</Size>
+        <PathBack>image/vm_vu_bg.svg</PathBack>
+        <PathVu>image/vm_vu_green.svg</PathVu>
+        <Horizontal>false</Horizontal>
+        <PeakHoldSize>4</PeakHoldSize>
+        <PeakHoldTime>400</PeakHoldTime>
+        <PeakFallTime>50</PeakFallTime>
+        <PeakFallStep>2</PeakFallStep>
+        <Connection>
+          <ConfigKey>[Main],vu_meter_left</ConfigKey>
+        </Connection>
+      </VuMeter>
+      <VuMeter>
+        <Size>9f,36f</Size>
+        <PathBack>image/vm_vu_bg.svg</PathBack>
+        <PathVu>image/vm_vu_green.svg</PathVu>
+        <Horizontal>false</Horizontal>
+        <PeakHoldSize>4</PeakHoldSize>
+        <PeakHoldTime>400</PeakHoldTime>
+        <PeakFallTime>50</PeakFallTime>
+        <PeakFallStep>2</PeakFallStep>
+        <Connection>
+          <ConfigKey>[Main],vu_meter_right</ConfigKey>
+        </Connection>
+      </VuMeter>
+      <Label>
+        <ObjectName>VmVuScale</ObjectName>
+        <Size>20f,36f</Size>
+        <Text>-0-
+-12-
+-24-
+-36-
+-48-</Text>
+        <Alignment>right</Alignment>
+      </Label>
+    </Children>
+  </WidgetGroup>
+</Template>

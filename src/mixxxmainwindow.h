@@ -10,6 +10,7 @@
 #include "util/parented_ptr.h"
 
 class ControlObject;
+class ControlPushButton;
 class DlgDeveloperTools;
 class DlgPreferences;
 class DlgKeywheel;
@@ -160,6 +161,13 @@ class MixxxMainWindow : public QMainWindow {
     mixxx::preferences::Tooltips m_toolTipsCfg;
 
     mixxx::preferences::ScreenSaver m_inhibitScreensaver;
+
+    void showOutputDeviceMenu(bool isHeadphones, const QString& title);
+
+    std::unique_ptr<ControlPushButton> m_pSelectA1Output;
+    std::unique_ptr<ControlPushButton> m_pSelectA2Output;
+    std::unique_ptr<ControlPushButton> m_pLoadFileDeck1;
+    std::unique_ptr<ControlPushButton> m_pLoadFileDeck2;
 
     QSet<ControlObject*> m_skinCreatedControls;
 };

@@ -1,0 +1,93 @@
+<!DOCTYPE template>
+<!--
+  Description:
+    VirtualDJ-style sampler pad tile with mini waveform overview, icon/play button, and title.
+    Supports drag-and-drop track loading.
+    Left-click when stopped: play from start (cue_gotoandplay).
+    Left-click when playing: stop and reset to start (cue_gotoandstop).
+    Right-click: stop and reset to start (cue_gotoandstop).
+  Variables:
+    s: sampler number
+    icon: icon/emoji text shown on the pad
+-->
+<Template>
+  <SetVariable name="group">[Sampler<Variable name="s"/>]</SetVariable>
+  <TrackWidgetGroup>
+    <ObjectName>SamplerPadTile</ObjectName>
+    <Group><Variable name="group"/></Group>
+    <Layout>vertical</Layout>
+    <SizePolicy>me,me</SizePolicy>
+    <Children>
+      <Overview>
+        <ObjectName>SamplerPadOverview</ObjectName>
+        <Group><Variable name="group"/></Group>
+        <SizePolicy>me,f</SizePolicy>
+        <MinimumSize>1,16</MinimumSize>
+        <MaximumSize>-1,16</MaximumSize>
+        <BgColor>#1a1a1a</BgColor>
+        <SignalColor>#5ad469</SignalColor>
+        <SignalRGBLowColor>#e05535</SignalRGBLowColor>
+        <SignalRGBMidColor>#5ad469</SignalRGBMidColor>
+        <SignalRGBHighColor>#3a8ef0</SignalRGBHighColor>
+        <PlayPosColor>#ffffff</PlayPosColor>
+        <Connection>
+          <ConfigKey><Variable name="group"/>,playposition</ConfigKey>
+          <EmitOnDownPress>false</EmitOnDownPress>
+        </Connection>
+      </Overview>
+      <!-- Stopped state: click to play from start -->
+      <PushButton>
+        <ObjectName>SamplerPadBtn</ObjectName>
+        <SizePolicy>me,me</SizePolicy>
+        <NumberStates>1</NumberStates>
+        <State><Number>0</Number><Text><Variable name="icon"/></Text></State>
+        <Connection>
+          <ConfigKey><Variable name="group"/>,cue_gotoandplay</ConfigKey>
+          <EmitOnPressAndRelease>true</EmitOnPressAndRelease>
+          <ButtonState>LeftButton</ButtonState>
+        </Connection>
+        <Connection>
+          <ConfigKey><Variable name="group"/>,cue_gotoandstop</ConfigKey>
+          <EmitOnDownPress>true</EmitOnDownPress>
+          <ButtonState>RightButton</ButtonState>
+        </Connection>
+        <Connection>
+          <ConfigKey><Variable name="group"/>,play_indicator</ConfigKey>
+          <Transform><Not/></Transform>
+          <BindProperty>visible</BindProperty>
+        </Connection>
+      </PushButton>
+      <!-- Playing state: click to stop and reset to start -->
+      <PushButton>
+        <ObjectName>SamplerPadBtnActive</ObjectName>
+        <SizePolicy>me,me</SizePolicy>
+        <NumberStates>1</NumberStates>
+        <State><Number>0</Number><Text>▶ <Variable name="icon"/></Text></State>
+        <Connection>
+          <ConfigKey><Variable name="group"/>,cue_gotoandstop</ConfigKey>
+          <EmitOnDownPress>true</EmitOnDownPress>
+          <ButtonState>LeftButton</ButtonState>
+        </Connection>
+        <Connection>
+          <ConfigKey><Variable name="group"/>,cue_gotoandstop</ConfigKey>
+          <EmitOnDownPress>true</EmitOnDownPress>
+          <ButtonState>RightButton</ButtonState>
+        </Connection>
+        <Connection>
+          <ConfigKey><Variable name="group"/>,play_indicator</ConfigKey>
+          <BindProperty>visible</BindProperty>
+        </Connection>
+      </PushButton>
+      <TrackProperty>
+        <ObjectName>SamplerPadTitle</ObjectName>
+        <SizePolicy>me,f</SizePolicy>
+        <MinimumSize>1,16</MinimumSize>
+        <MaximumSize>-1,16</MaximumSize>
+        <Property>titleInfo</Property>
+        <Group><Variable name="group"/></Group>
+        <Elide>right</Elide>
+        <Alignment>right</Alignment>
+      </TrackProperty>
+    </Children>
+  </TrackWidgetGroup>
+</Template>

@@ -1,0 +1,344 @@
+<!DOCTYPE template>
+<!--
+  Description:
+    VirtualDJ-style SAMPLER panel: bank selector header and one pad grid per bank.
+    Pads map to [Sampler1]..[Sampler52]; see samples/make_samples.py for the bank contents.
+-->
+<Template>
+  <WidgetGroup>
+    <Layout>vertical</Layout>
+    <SizePolicy>me,me</SizePolicy>
+    <Children>
+      <WidgetGroup>
+        <ObjectName>SamplerHeader</ObjectName>
+        <Layout>horizontal</Layout>
+        <SizePolicy>me,f</SizePolicy>
+        <MinimumSize>-1,26</MinimumSize>
+        <MaximumSize>-1,26</MaximumSize>
+        <Children>
+          <Label><ObjectName>SamplerHeaderIcon</ObjectName><Size>18f,18f</Size><Text>▦</Text><Alignment>center</Alignment></Label>
+          <Label><ObjectName>AutomixTitle</ObjectName><Text>SAMPLER</Text></Label>
+          <WidgetGroup><Size>0me,1f</Size></WidgetGroup>
+          <PushButton>
+            <ObjectName>SamplerBankNav</ObjectName>
+            <Size>18f,18f</Size>
+            <NumberStates>6</NumberStates>
+            <State><Number>0</Number><Text>◀</Text></State><State><Number>1</Number><Text>◀</Text></State><State><Number>2</Number><Text>◀</Text></State><State><Number>3</Number><Text>◀</Text></State><State><Number>4</Number><Text>◀</Text></State><State><Number>5</Number><Text>◀</Text></State>
+            <Connection>
+              <ConfigKey>[VDJ],sampler_bank</ConfigKey>
+              <Transform><Invert/><Add>5</Add></Transform>
+              <ButtonState>LeftButton</ButtonState>
+            </Connection>
+          </PushButton>
+          <PushButton>
+            <ObjectName>SamplerBankLabel</ObjectName>
+            <Size>92f,18f</Size>
+            <NumberStates>6</NumberStates>
+            <State><Number>0</Number><Text>DROPS</Text></State><State><Number>1</Number><Text>I KNOW THIS</Text></State><State><Number>2</Number><Text>LOOPMASTERS</Text></State><State><Number>3</Number><Text>AUDIO FX</Text></State><State><Number>4</Number><Text>VIDEOS</Text></State><State><Number>5</Number><Text>PER-SONG</Text></State>
+            <Connection>
+              <ConfigKey>[VDJ],sampler_bank</ConfigKey>
+              <ButtonState>LeftButton</ButtonState>
+            </Connection>
+          </PushButton>
+          <PushButton>
+            <ObjectName>SamplerBankNav</ObjectName>
+            <Size>18f,18f</Size>
+            <NumberStates>6</NumberStates>
+            <State><Number>0</Number><Text>▶</Text></State><State><Number>1</Number><Text>▶</Text></State><State><Number>2</Number><Text>▶</Text></State><State><Number>3</Number><Text>▶</Text></State><State><Number>4</Number><Text>▶</Text></State><State><Number>5</Number><Text>▶</Text></State>
+            <Connection>
+              <ConfigKey>[VDJ],sampler_bank</ConfigKey>
+              <ButtonState>LeftButton</ButtonState>
+            </Connection>
+          </PushButton>
+          <Template src="skin:btn.xml">
+            <SetVariable name="ObjectName">AutomixButton</SetVariable>
+            <SetVariable name="Size">22f,18f</SetVariable>
+            <SetVariable name="text">📂</SetVariable>
+            <SetVariable name="control">[Sampler],LoadSamplerBank</SetVariable>
+          </Template>
+        </Children>
+      </WidgetGroup>
+
+      <!-- Bank 0: DROPS -->
+      <WidgetGroup>
+        <ObjectName>SamplerGrid</ObjectName>
+        <Layout>vertical</Layout>
+        <SizePolicy>me,me</SizePolicy>
+        <Children>
+          <WidgetGroup>
+            <ObjectName>SamplerGridRow</ObjectName>
+            <Layout>horizontal</Layout>
+            <SizePolicy>me,me</SizePolicy>
+            <Children>
+              <Template src="skin:sampler_pad_tile.xml"><SetVariable name="s">1</SetVariable><SetVariable name="icon">🎤</SetVariable></Template>
+              <Template src="skin:sampler_pad_tile.xml"><SetVariable name="s">2</SetVariable><SetVariable name="icon">🎤</SetVariable></Template>
+            </Children>
+          </WidgetGroup>
+          <WidgetGroup>
+            <ObjectName>SamplerGridRow</ObjectName>
+            <Layout>horizontal</Layout>
+            <SizePolicy>me,me</SizePolicy>
+            <Children>
+              <Template src="skin:sampler_pad_tile.xml"><SetVariable name="s">3</SetVariable><SetVariable name="icon">🎤</SetVariable></Template>
+              <Template src="skin:sampler_pad_tile.xml"><SetVariable name="s">4</SetVariable><SetVariable name="icon">🎤</SetVariable></Template>
+            </Children>
+          </WidgetGroup>
+          <WidgetGroup>
+            <ObjectName>SamplerGridRow</ObjectName>
+            <Layout>horizontal</Layout>
+            <SizePolicy>me,me</SizePolicy>
+            <Children>
+              <Template src="skin:sampler_pad_tile.xml"><SetVariable name="s">5</SetVariable><SetVariable name="icon">🎤</SetVariable></Template>
+              <Template src="skin:sampler_pad_tile.xml"><SetVariable name="s">6</SetVariable><SetVariable name="icon">🎤</SetVariable></Template>
+            </Children>
+          </WidgetGroup>
+        </Children>
+        <Connection>
+          <ConfigKey>[VDJ],sampler_bank</ConfigKey>
+          <Transform><IsEqual>0</IsEqual></Transform>
+          <BindProperty>visible</BindProperty>
+        </Connection>
+      </WidgetGroup>
+
+      <!-- Bank 1: I KNOW THIS -->
+      <WidgetGroup>
+        <ObjectName>SamplerGrid</ObjectName>
+        <Layout>vertical</Layout>
+        <SizePolicy>me,me</SizePolicy>
+        <Children>
+          <WidgetGroup>
+            <ObjectName>SamplerGridRow</ObjectName>
+            <Layout>horizontal</Layout>
+            <SizePolicy>me,me</SizePolicy>
+            <Children>
+              <Template src="skin:sampler_pad_tile.xml"><SetVariable name="s">7</SetVariable><SetVariable name="icon">🔔</SetVariable></Template>
+              <Template src="skin:sampler_pad_tile.xml"><SetVariable name="s">8</SetVariable><SetVariable name="icon">🔔</SetVariable></Template>
+            </Children>
+          </WidgetGroup>
+          <WidgetGroup>
+            <ObjectName>SamplerGridRow</ObjectName>
+            <Layout>horizontal</Layout>
+            <SizePolicy>me,me</SizePolicy>
+            <Children>
+              <Template src="skin:sampler_pad_tile.xml"><SetVariable name="s">9</SetVariable><SetVariable name="icon">🔔</SetVariable></Template>
+              <Template src="skin:sampler_pad_tile.xml"><SetVariable name="s">10</SetVariable><SetVariable name="icon">🔔</SetVariable></Template>
+            </Children>
+          </WidgetGroup>
+          <WidgetGroup>
+            <ObjectName>SamplerGridRow</ObjectName>
+            <Layout>horizontal</Layout>
+            <SizePolicy>me,me</SizePolicy>
+            <Children>
+              <Template src="skin:sampler_pad_tile.xml"><SetVariable name="s">11</SetVariable><SetVariable name="icon">🔔</SetVariable></Template>
+              <Template src="skin:sampler_pad_tile.xml"><SetVariable name="s">12</SetVariable><SetVariable name="icon">🔔</SetVariable></Template>
+            </Children>
+          </WidgetGroup>
+        </Children>
+        <Connection>
+          <ConfigKey>[VDJ],sampler_bank</ConfigKey>
+          <Transform><IsEqual>1</IsEqual></Transform>
+          <BindProperty>visible</BindProperty>
+        </Connection>
+      </WidgetGroup>
+
+      <!-- Bank 2: LOOPMASTERS -->
+      <WidgetGroup>
+        <ObjectName>SamplerGrid</ObjectName>
+        <Layout>vertical</Layout>
+        <SizePolicy>me,me</SizePolicy>
+        <Children>
+          <WidgetGroup>
+            <ObjectName>SamplerGridRow</ObjectName>
+            <Layout>horizontal</Layout>
+            <SizePolicy>me,me</SizePolicy>
+            <Children>
+              <Template src="skin:sampler_pad_tile.xml"><SetVariable name="s">13</SetVariable><SetVariable name="icon">🥁</SetVariable></Template>
+              <Template src="skin:sampler_pad_tile.xml"><SetVariable name="s">14</SetVariable><SetVariable name="icon">🥁</SetVariable></Template>
+              <Template src="skin:sampler_pad_tile.xml"><SetVariable name="s">15</SetVariable><SetVariable name="icon">🥁</SetVariable></Template>
+              <Template src="skin:sampler_pad_tile.xml"><SetVariable name="s">16</SetVariable><SetVariable name="icon">🥁</SetVariable></Template>
+            </Children>
+          </WidgetGroup>
+          <WidgetGroup>
+            <ObjectName>SamplerGridRow</ObjectName>
+            <Layout>horizontal</Layout>
+            <SizePolicy>me,me</SizePolicy>
+            <Children>
+              <Template src="skin:sampler_pad_tile.xml"><SetVariable name="s">17</SetVariable><SetVariable name="icon">🪇</SetVariable></Template>
+              <Template src="skin:sampler_pad_tile.xml"><SetVariable name="s">18</SetVariable><SetVariable name="icon">🪇</SetVariable></Template>
+              <Template src="skin:sampler_pad_tile.xml"><SetVariable name="s">19</SetVariable><SetVariable name="icon">🪇</SetVariable></Template>
+              <Template src="skin:sampler_pad_tile.xml"><SetVariable name="s">20</SetVariable><SetVariable name="icon">🪇</SetVariable></Template>
+            </Children>
+          </WidgetGroup>
+          <WidgetGroup>
+            <ObjectName>SamplerGridRow</ObjectName>
+            <Layout>horizontal</Layout>
+            <SizePolicy>me,me</SizePolicy>
+            <Children>
+              <Template src="skin:sampler_pad_tile.xml"><SetVariable name="s">21</SetVariable><SetVariable name="icon">🪘</SetVariable></Template>
+              <Template src="skin:sampler_pad_tile.xml"><SetVariable name="s">22</SetVariable><SetVariable name="icon">🪘</SetVariable></Template>
+              <Template src="skin:sampler_pad_tile.xml"><SetVariable name="s">23</SetVariable><SetVariable name="icon">🪘</SetVariable></Template>
+              <Template src="skin:sampler_pad_tile.xml"><SetVariable name="s">24</SetVariable><SetVariable name="icon">🪘</SetVariable></Template>
+            </Children>
+          </WidgetGroup>
+          <WidgetGroup>
+            <ObjectName>SamplerGridRow</ObjectName>
+            <Layout>horizontal</Layout>
+            <SizePolicy>me,me</SizePolicy>
+            <Children>
+              <Template src="skin:sampler_pad_tile.xml"><SetVariable name="s">25</SetVariable><SetVariable name="icon">🎸</SetVariable></Template>
+              <Template src="skin:sampler_pad_tile.xml"><SetVariable name="s">26</SetVariable><SetVariable name="icon">🎸</SetVariable></Template>
+              <Template src="skin:sampler_pad_tile.xml"><SetVariable name="s">27</SetVariable><SetVariable name="icon">🎸</SetVariable></Template>
+              <Template src="skin:sampler_pad_tile.xml"><SetVariable name="s">28</SetVariable><SetVariable name="icon">🎸</SetVariable></Template>
+            </Children>
+          </WidgetGroup>
+        </Children>
+        <Connection>
+          <ConfigKey>[VDJ],sampler_bank</ConfigKey>
+          <Transform><IsEqual>2</IsEqual></Transform>
+          <BindProperty>visible</BindProperty>
+        </Connection>
+      </WidgetGroup>
+
+      <!-- Bank 3: AUDIO FX -->
+      <WidgetGroup>
+        <ObjectName>SamplerGrid</ObjectName>
+        <Layout>vertical</Layout>
+        <SizePolicy>me,me</SizePolicy>
+        <Children>
+          <WidgetGroup>
+            <ObjectName>SamplerGridRow</ObjectName>
+            <Layout>horizontal</Layout>
+            <SizePolicy>me,me</SizePolicy>
+            <Children>
+              <Template src="skin:sampler_pad_tile.xml"><SetVariable name="s">29</SetVariable><SetVariable name="icon">📯</SetVariable></Template>
+              <Template src="skin:sampler_pad_tile.xml"><SetVariable name="s">30</SetVariable><SetVariable name="icon">🚨</SetVariable></Template>
+            </Children>
+          </WidgetGroup>
+          <WidgetGroup>
+            <ObjectName>SamplerGridRow</ObjectName>
+            <Layout>horizontal</Layout>
+            <SizePolicy>me,me</SizePolicy>
+            <Children>
+              <Template src="skin:sampler_pad_tile.xml"><SetVariable name="s">31</SetVariable><SetVariable name="icon">💣</SetVariable></Template>
+              <Template src="skin:sampler_pad_tile.xml"><SetVariable name="s">32</SetVariable><SetVariable name="icon">👏</SetVariable></Template>
+            </Children>
+          </WidgetGroup>
+          <WidgetGroup>
+            <ObjectName>SamplerGridRow</ObjectName>
+            <Layout>horizontal</Layout>
+            <SizePolicy>me,me</SizePolicy>
+            <Children>
+              <Template src="skin:sampler_pad_tile.xml"><SetVariable name="s">33</SetVariable><SetVariable name="icon">😆</SetVariable></Template>
+              <Template src="skin:sampler_pad_tile.xml"><SetVariable name="s">34</SetVariable><SetVariable name="icon">⚡</SetVariable></Template>
+            </Children>
+          </WidgetGroup>
+          <WidgetGroup>
+            <ObjectName>SamplerGridRow</ObjectName>
+            <Layout>horizontal</Layout>
+            <SizePolicy>me,me</SizePolicy>
+            <Children>
+              <Template src="skin:sampler_pad_tile.xml"><SetVariable name="s">35</SetVariable><SetVariable name="icon">🔫</SetVariable></Template>
+              <Template src="skin:sampler_pad_tile.xml"><SetVariable name="s">36</SetVariable><SetVariable name="icon">❤️</SetVariable></Template>
+            </Children>
+          </WidgetGroup>
+        </Children>
+        <Connection>
+          <ConfigKey>[VDJ],sampler_bank</ConfigKey>
+          <Transform><IsEqual>3</IsEqual></Transform>
+          <BindProperty>visible</BindProperty>
+        </Connection>
+      </WidgetGroup>
+
+      <!-- Bank 4: VIDEOS -->
+      <WidgetGroup>
+        <ObjectName>SamplerGrid</ObjectName>
+        <Layout>vertical</Layout>
+        <SizePolicy>me,me</SizePolicy>
+        <Children>
+          <WidgetGroup>
+            <ObjectName>SamplerGridRow</ObjectName>
+            <Layout>horizontal</Layout>
+            <SizePolicy>me,me</SizePolicy>
+            <Children>
+              <Template src="skin:sampler_pad_tile.xml"><SetVariable name="s">37</SetVariable><SetVariable name="icon">💃</SetVariable></Template>
+              <Template src="skin:sampler_pad_tile.xml"><SetVariable name="s">38</SetVariable><SetVariable name="icon">👯</SetVariable></Template>
+            </Children>
+          </WidgetGroup>
+          <WidgetGroup>
+            <ObjectName>SamplerGridRow</ObjectName>
+            <Layout>horizontal</Layout>
+            <SizePolicy>me,me</SizePolicy>
+            <Children>
+              <Template src="skin:sampler_pad_tile.xml"><SetVariable name="s">39</SetVariable><SetVariable name="icon">🎯</SetVariable></Template>
+              <Template src="skin:sampler_pad_tile.xml"><SetVariable name="s">40</SetVariable><SetVariable name="icon">⏱️</SetVariable></Template>
+            </Children>
+          </WidgetGroup>
+          <WidgetGroup>
+            <ObjectName>SamplerGridRow</ObjectName>
+            <Layout>horizontal</Layout>
+            <SizePolicy>me,me</SizePolicy>
+            <Children>
+              <Template src="skin:sampler_pad_tile.xml"><SetVariable name="s">41</SetVariable><SetVariable name="icon">🙌</SetVariable></Template>
+              <Template src="skin:sampler_pad_tile.xml"><SetVariable name="s">42</SetVariable><SetVariable name="icon">📣</SetVariable></Template>
+            </Children>
+          </WidgetGroup>
+          <WidgetGroup>
+            <ObjectName>SamplerGridRow</ObjectName>
+            <Layout>horizontal</Layout>
+            <SizePolicy>me,me</SizePolicy>
+            <Children>
+              <Template src="skin:sampler_pad_tile.xml"><SetVariable name="s">43</SetVariable><SetVariable name="icon">🎤</SetVariable></Template>
+              <Template src="skin:sampler_pad_tile.xml"><SetVariable name="s">44</SetVariable><SetVariable name="icon">🕺</SetVariable></Template>
+            </Children>
+          </WidgetGroup>
+        </Children>
+        <Connection>
+          <ConfigKey>[VDJ],sampler_bank</ConfigKey>
+          <Transform><IsEqual>4</IsEqual></Transform>
+          <BindProperty>visible</BindProperty>
+        </Connection>
+      </WidgetGroup>
+
+      <!-- Bank 5: PER-SONG -->
+      <WidgetGroup>
+        <ObjectName>SamplerGrid</ObjectName>
+        <Layout>vertical</Layout>
+        <SizePolicy>me,me</SizePolicy>
+        <Children>
+          <WidgetGroup>
+            <ObjectName>SamplerGridRow</ObjectName>
+            <Layout>horizontal</Layout>
+            <SizePolicy>me,me</SizePolicy>
+            <Children>
+              <Template src="skin:sampler_pad_tile.xml"><SetVariable name="s">45</SetVariable><SetVariable name="icon"></SetVariable></Template>
+              <Template src="skin:sampler_pad_tile.xml"><SetVariable name="s">46</SetVariable><SetVariable name="icon"></SetVariable></Template>
+              <Template src="skin:sampler_pad_tile.xml"><SetVariable name="s">47</SetVariable><SetVariable name="icon"></SetVariable></Template>
+              <Template src="skin:sampler_pad_tile.xml"><SetVariable name="s">48</SetVariable><SetVariable name="icon"></SetVariable></Template>
+            </Children>
+          </WidgetGroup>
+          <WidgetGroup>
+            <ObjectName>SamplerGridRow</ObjectName>
+            <Layout>horizontal</Layout>
+            <SizePolicy>me,me</SizePolicy>
+            <Children>
+              <Template src="skin:sampler_pad_tile.xml"><SetVariable name="s">49</SetVariable><SetVariable name="icon"></SetVariable></Template>
+              <Template src="skin:sampler_pad_tile.xml"><SetVariable name="s">50</SetVariable><SetVariable name="icon"></SetVariable></Template>
+              <Template src="skin:sampler_pad_tile.xml"><SetVariable name="s">51</SetVariable><SetVariable name="icon"></SetVariable></Template>
+              <Template src="skin:sampler_pad_tile.xml"><SetVariable name="s">52</SetVariable><SetVariable name="icon"></SetVariable></Template>
+            </Children>
+          </WidgetGroup>
+        </Children>
+        <Connection>
+          <ConfigKey>[VDJ],sampler_bank</ConfigKey>
+          <Transform><IsEqual>5</IsEqual></Transform>
+          <BindProperty>visible</BindProperty>
+        </Connection>
+      </WidgetGroup>
+    </Children>
+    <Connection>
+      <ConfigKey>[VDJ],side_panel_tab</ConfigKey>
+      <Transform><IsEqual>0</IsEqual></Transform>
+      <BindProperty>visible</BindProperty>
+    </Connection>
+  </WidgetGroup>
+</Template>

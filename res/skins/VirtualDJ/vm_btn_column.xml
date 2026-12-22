@@ -1,0 +1,70 @@
+<!DOCTYPE template>
+<!--
+  Description:
+    One VoiceMeeter-style button column for an output strip:
+    live dB readout on top, then MIX down / Stereo Repeat / Composite / mono / M.
+  Variables:
+    db: control shown in dB at the top
+    mixdown, repeat, composite, mono, mute: controls for the buttons
+-->
+<Template>
+  <WidgetGroup>
+    <ObjectName>VmBtnColumn</ObjectName>
+    <Layout>vertical</Layout>
+    <SizePolicy>f,me</SizePolicy>
+    <MinimumSize>36,-1</MinimumSize>
+    <MaximumSize>36,-1</MaximumSize>
+    <Children>
+      <NumberDb>
+        <ObjectName>VmDbGreen</ObjectName>
+        <SizePolicy>me,f</SizePolicy>
+        <MinimumSize>-1,26</MinimumSize>
+        <MaximumSize>-1,26</MaximumSize>
+        <NumberOfDigits>1</NumberOfDigits>
+        <Alignment>center</Alignment>
+        <Connection>
+          <ConfigKey><Variable name="db"/></ConfigKey>
+        </Connection>
+      </NumberDb>
+      <WidgetGroup><Size>1f,0me</Size></WidgetGroup>
+      <Template src="skin:btn.xml">
+        <SetVariable name="ObjectName">StripMiniBtn</SetVariable>
+        <SetVariable name="Size">32f,28f</SetVariable>
+        <SetVariable name="text">MIX
+down</SetVariable>
+        <SetVariable name="control"><Variable name="mixdown"/></SetVariable>
+      </Template>
+      <WidgetGroup><Size>1f,0me</Size></WidgetGroup>
+      <Template src="skin:btn.xml">
+        <SetVariable name="ObjectName">StripMiniBtn</SetVariable>
+        <SetVariable name="Size">32f,28f</SetVariable>
+        <SetVariable name="text">Stereo
+Repeat</SetVariable>
+        <SetVariable name="control"><Variable name="repeat"/></SetVariable>
+      </Template>
+      <WidgetGroup><Size>1f,0me</Size></WidgetGroup>
+      <Template src="skin:btn.xml">
+        <SetVariable name="ObjectName">StripMiniBtn</SetVariable>
+        <SetVariable name="Size">32f,28f</SetVariable>
+        <SetVariable name="text">Comp
+osite</SetVariable>
+        <SetVariable name="control"><Variable name="composite"/></SetVariable>
+      </Template>
+      <WidgetGroup><Size>1f,0me</Size></WidgetGroup>
+      <Template src="skin:btn.xml">
+        <SetVariable name="ObjectName">StripMonoBtn</SetVariable>
+        <SetVariable name="Size">32f,18f</SetVariable>
+        <SetVariable name="text">mono</SetVariable>
+        <SetVariable name="control"><Variable name="mono"/></SetVariable>
+      </Template>
+      <WidgetGroup><Size>1f,0me</Size></WidgetGroup>
+      <Template src="skin:btn.xml">
+        <SetVariable name="ObjectName">StripMuteBtn</SetVariable>
+        <SetVariable name="Size">32f,28f</SetVariable>
+        <SetVariable name="text">M</SetVariable>
+        <SetVariable name="control"><Variable name="mute"/></SetVariable>
+      </Template>
+      <WidgetGroup><Size>1f,4f</Size></WidgetGroup>
+    </Children>
+  </WidgetGroup>
+</Template>

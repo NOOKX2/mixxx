@@ -2,10 +2,17 @@
 
 #include <QCheckBox>
 #include <QCloseEvent>
+#include <QCursor>
 #include <QDebug>
 #include <QFileDialog>
+#include <QMenu>
 #include <QOpenGLContext>
 #include <QUrl>
+
+#include "control/controlobject.h"
+#include "control/controlpushbutton.h"
+#include "soundio/sounddevice.h"
+#include "soundio/soundmanagerconfig.h"
 
 #if defined(__LINUX__) && !defined(__ANDROID__)
 #include <QDBusConnection>
@@ -318,6 +325,52 @@ void MixxxMainWindow::initialize() {
             Qt::DirectConnection);
 #endif
 
+    // Quick A1 / A2 output device selector buttons for the VirtualDJ skin
+    m_pSelectA1Output = std::make_unique<ControlPushButton>(
+            ConfigKey(QStringLiteral("[VDJ]"), QStringLiteral("select_a1_output")));
+    connect(m_pSelectA1Output.get(),
+            &ControlObject::valueChanged,
+            this,
+            [this](double v) {
+                if (v > 0.0) {
+                    showOutputDeviceMenu(false, tr("Select A1 Output Device"));
+                }
+            });
+
+    m_pSelectA2Output = std::make_unique<ControlPushButton>(
+            ConfigKey(QStringLiteral("[VDJ]"), QStringLiteral("select_a2_output")));
+    connect(m_pSelectA2Output.get(),
+            &ControlObject::valueChanged,
+            this,
+            [this](double v) {
+                if (v > 0.0) {
+                    showOutputDeviceMenu(true, tr("Select A2 Output Device"));
+                }
+            });
+
+    // Quick Load File buttons for Deck A and Deck B
+    m_pLoadFileDeck1 = std::make_unique<ControlPushButton>(
+            ConfigKey(QStringLiteral("[VDJ]"), QStringLiteral("load_file_deck1")));
+    connect(m_pLoadFileDeck1.get(),
+            &ControlObject::valueChanged,
+            this,
+            [this](double v) {
+                if (v > 0.0) {
+                    slotFileLoadSongPlayer(1);
+                }
+            });
+
+    m_pLoadFileDeck2 = std::make_unique<ControlPushButton>(
+            ConfigKey(QStringLiteral("[VDJ]"), QStringLiteral("load_file_deck2")));
+    connect(m_pLoadFileDeck2.get(),
+            &ControlObject::valueChanged,
+            this,
+            [this](double v) {
+                if (v > 0.0) {
+                    slotFileLoadSongPlayer(2);
+                }
+            });
+
     // Connect signals to the menubar. Should be done before emit skinLoaded.
     connectMenuBar();
 
@@ -339,13 +392,67 @@ void MixxxMainWindow::initialize() {
         checkDirectRendering();
     }
 
+    // Always default A1 (Main) to the built-in Mac speakers on startup
+    // and ensure decks start at normal playback speed (rate = 0.0).
+    ControlObject::set(ConfigKey(QStringLiteral("[Channel1]"), QStringLiteral("rate")), 0.0);
+    ControlObject::set(ConfigKey(QStringLiteral("[Channel2]"), QStringLiteral("rate")), 0.0);
+
+    bool devicesAlreadySetup = false;
+    {
+        auto pSoundManager = m_pCoreServices->getSoundManager();
+        if (pSoundManager) {
+            SoundManagerConfig config = pSoundManager->getConfig();
+            const QList<SoundDevicePointer> devices =
+                    pSoundManager->getDeviceList(config.getAPI(), true, false);
+            SoundDevicePointer pBuiltinSpeaker;
+            for (const auto& pDev : devices) {
+                const QString name = pDev->getDisplayName();
+                if (name.contains(QStringLiteral("MacBook"), Qt::CaseInsensitive) ||
+                        name.contains(QStringLiteral("Built-in"), Qt::CaseInsensitive) ||
+                        name.contains(QStringLiteral("ลำโพง"), Qt::CaseInsensitive)) {
+                    pBuiltinSpeaker = pDev;
+                    break;
+                }
+            }
+            if (pBuiltinSpeaker) {
+                // Only update config if it isn't already solely on the built-in speaker
+                const auto outputs = config.getOutputs();
+                bool alreadyDefault = outputs.size() == 1 &&
+                        outputs.constBegin().key() == pBuiltinSpeaker->getDeviceId() &&
+                        outputs.constBegin().value().getType() == AudioPathType::Main;
+                if (!alreadyDefault) {
+                    auto& outRef = config.getOutputsRef();
+                    for (auto it = outRef.begin(); it != outRef.end();) {
+                        if (it.value().getType() == AudioPathType::Main ||
+                                it.value().getType() == AudioPathType::Headphones) {
+                            it = outRef.erase(it);
+                        } else {
+                            ++it;
+                        }
+                    }
+                    const auto chCount = pBuiltinSpeaker->getNumOutputChannels() >= 2
+                            ? mixxx::audio::ChannelCount::stereo()
+                            : mixxx::audio::ChannelCount::mono();
+                    config.addOutput(pBuiltinSpeaker->getDeviceId(),
+                            AudioOutput(AudioPathType::Main, 0, chCount, 0));
+                    if (pSoundManager->setConfig(config) == SoundDeviceStatus::Ok) {
+                        devicesAlreadySetup = true;
+                    }
+                }
+            }
+        }
+    }
+
     // Sound hardware setup
     // Try to open configured devices. If that fails, display dialogs
     // that allow to either retry, reconfigure devices or exit.
     bool retryClicked;
     do {
         retryClicked = false;
-        SoundDeviceStatus result = m_pCoreServices->getSoundManager()->setupDevices();
+        SoundDeviceStatus result = devicesAlreadySetup
+                ? SoundDeviceStatus::Ok
+                : m_pCoreServices->getSoundManager()->setupDevices();
+        devicesAlreadySetup = false;
         if (result == SoundDeviceStatus::ErrorDeviceCount ||
                 result == SoundDeviceStatus::ErrorExcessiveOutputChannel) {
             if (soundDeviceBusyDlg(&retryClicked) != QDialog::Accepted) {
@@ -1621,4 +1728,89 @@ void MixxxMainWindow::initializationProgressUpdate(int progress, const QString& 
         m_pLaunchImage->progress(progress, serviceName);
     }
     qApp->processEvents();
+}
+
+void MixxxMainWindow::showOutputDeviceMenu(bool isHeadphones, const QString& title) {
+    const AudioPathType pathType = isHeadphones ? AudioPathType::Headphones : AudioPathType::Main;
+    auto pSoundManager = m_pCoreServices->getSoundManager();
+    if (!pSoundManager) {
+        return;
+    }
+
+    // Do NOT call clearAndQueryDevices() here, because that closes the active
+    // audio streams and interrupts playback while the menu is open.
+    SoundManagerConfig config = pSoundManager->getConfig();
+    const QList<SoundDevicePointer> devices =
+            pSoundManager->getDeviceList(config.getAPI(), true, false);
+
+    // Find currently selected device for this pathType
+    SoundDeviceId currentDevId;
+    const auto outputs = config.getOutputs();
+    for (auto it = outputs.constBegin(); it != outputs.constEnd(); ++it) {
+        if (it.value().getType() == pathType) {
+            currentDevId = it.key();
+            break;
+        }
+    }
+
+    QMenu menu(this);
+    menu.setStyleSheet(QStringLiteral(
+            "QMenu { background-color: #262626; color: #e6e6e6; border: 1px solid #444; padding: 4px; }"
+            "QMenu::item { padding: 6px 18px; }"
+            "QMenu::item:selected { background-color: #2f9fe0; color: #0a0a0a; }"
+            "QMenu::item:disabled { color: #9a9a9a; font-weight: bold; }"
+            "QMenu::separator { height: 1px; background: #444; margin: 4px 0; }"));
+
+    QAction* pHeader = menu.addAction(title);
+    pHeader->setEnabled(false);
+    menu.addSeparator();
+
+    auto applySelection = [pSoundManager, pathType](const SoundDevicePointer& pDev) {
+        SoundManagerConfig newConfig = pSoundManager->getConfig();
+        auto& outRef = newConfig.getOutputsRef();
+        for (auto it = outRef.begin(); it != outRef.end();) {
+            if (it.value().getType() == pathType) {
+                it = outRef.erase(it);
+            } else {
+                ++it;
+            }
+        }
+        if (pDev) {
+            const auto chCount = pDev->getNumOutputChannels() >= 2
+                    ? mixxx::audio::ChannelCount::stereo()
+                    : mixxx::audio::ChannelCount::mono();
+            newConfig.addOutput(pDev->getDeviceId(), AudioOutput(pathType, 0, chCount, 0));
+        }
+        pSoundManager->setConfig(newConfig);
+        pSoundManager->getConfig().writeToDisk();
+        if (pathType == AudioPathType::Headphones && pDev) {
+            // Route full Main mix to A2 (Headphones) so both A1 and A2 play together
+            ControlObject::set(ConfigKey(QStringLiteral("[Master]"), QStringLiteral("headMix")), 1.0);
+        }
+    };
+
+    if (devices.isEmpty()) {
+        QAction* pEmpty = menu.addAction(tr("No output devices found"));
+        pEmpty->setEnabled(false);
+    } else {
+        for (const auto& pDev : devices) {
+            const QString label = QStringLiteral("%1  (%2 Ch)")
+                                          .arg(pDev->getDisplayName())
+                                          .arg(static_cast<int>(pDev->getNumOutputChannels()));
+            QAction* pAct = menu.addAction(label);
+            pAct->setCheckable(true);
+            pAct->setChecked(pDev->getDeviceId() == currentDevId);
+            connect(pAct, &QAction::triggered, this, [applySelection, pDev]() {
+                applySelection(pDev);
+            });
+        }
+    }
+
+    menu.addSeparator();
+    QAction* pRemove = menu.addAction(tr("Remove Selection"));
+    connect(pRemove, &QAction::triggered, this, [applySelection]() {
+        applySelection(nullptr);
+    });
+
+    menu.exec(QCursor::pos());
 }

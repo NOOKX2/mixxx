@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<samplerbank>
+  <sampler group="[Sampler1]" location="/Users/thatchavit/mixxx/res/skins/VirtualDJ/samples/DROPS/Hey.wav" repeat="0"/>
+  <sampler group="[Sampler2]" location="/Users/thatchavit/mixxx/res/skins/VirtualDJ/samples/DROPS/Yeah Baby.wav" repeat="0"/>
+  <sampler group="[Sampler3]" location="/Users/thatchavit/mixxx/res/skins/VirtualDJ/samples/DROPS/Ready For This.wav" repeat="0"/>
+  <sampler group="[Sampler4]" location="/Users/thatchavit/mixxx/res/skins/VirtualDJ/samples/DROPS/Put Your Hands Up.wav" repeat="0"/>
+  <sampler group="[Sampler5]" location="/Users/thatchavit/mixxx/res/skins/VirtualDJ/samples/DROPS/Lets Go.wav" repeat="0"/>
+  <sampler group="[Sampler6]"/>
+  <sampler group="[Sampler7]" location="/Users/thatchavit/mixxx/res/skins/VirtualDJ/samples/I KNOW THIS Loops/Anchor.wav" repeat="1"/>
+  <sampler group="[Sampler8]" location="/Users/thatchavit/mixxx/res/skins/VirtualDJ/samples/I KNOW THIS Loops/Opus.wav" repeat="1"/>
+  <sampler group="[Sampler9]" location="/Users/thatchavit/mixxx/res/skins/VirtualDJ/samples/I KNOW THIS Loops/Clap.wav" repeat="1"/>
+  <sampler group="[Sampler10]" location="/Users/thatchavit/mixxx/res/skins/VirtualDJ/samples/I KNOW THIS Loops/Nation.wav" repeat="1"/>
+  <sampler group="[Sampler11]"/>
+  <sampler group="[Sampler12]"/>
+  <sampler group="[Sampler13]" location="/Users/thatchavit/mixxx/res/skins/VirtualDJ/samples/LOOPMASTERS Loops/DomKick.wav" repeat="1"/>
+  <sampler group="[Sampler14]" location="/Users/thatchavit/mixxx/res/skins/VirtualDJ/samples/LOOPMASTERS Loops/TightKick.wav" repeat="1"/>
+  <sampler group="[Sampler15]" location="/Users/thatchavit/mixxx/res/skins/VirtualDJ/samples/LOOPMASTERS Loops/ClackKick.wav" repeat="1"/>
+  <sampler group="[Sampler16]" location="/Users/thatchavit/mixxx/res/skins/VirtualDJ/samples/LOOPMASTERS Loops/Pure808Kick.wav" repeat="1"/>
+  <sampler group="[Sampler17]" location="/Users/thatchavit/mixxx/res/skins/VirtualDJ/samples/LOOPMASTERS Loops/TechnoHat.wav" repeat="1"/>
+  <sampler group="[Sampler18]" location="/Users/thatchavit/mixxx/res/skins/VirtualDJ/samples/LOOPMASTERS Loops/HouseHat.wav" repeat="1"/>
+  <sampler group="[Sampler19]" location="/Users/thatchavit/mixxx/res/skins/VirtualDJ/samples/LOOPMASTERS Loops/RealHat.wav" repeat="1"/>
+  <sampler group="[Sampler20]" location="/Users/thatchavit/mixxx/res/skins/VirtualDJ/samples/LOOPMASTERS Loops/GarageHats.wav" repeat="1"/>
+  <sampler group="[Sampler21]" location="/Users/thatchavit/mixxx/res/skins/VirtualDJ/samples/LOOPMASTERS Loops/FunkyPerc.wav" repeat="1"/>
+  <sampler group="[Sampler22]" location="/Users/thatchavit/mixxx/res/skins/VirtualDJ/samples/LOOPMASTERS Loops/DMPerc.wav" repeat="1"/>
+  <sampler group="[Sampler23]" location="/Users/thatchavit/mixxx/res/skins/VirtualDJ/samples/LOOPMASTERS Loops/HypnoTopper.wav" repeat="1"/>
+  <sampler group="[Sampler24]" location="/Users/thatchavit/mixxx/res/skins/VirtualDJ/samples/LOOPMASTERS Loops/TakaSnare.wav" repeat="1"/>
+  <sampler group="[Sampler25]" location="/Users/thatchavit/mixxx/res/skins/VirtualDJ/samples/LOOPMASTERS Loops/PumpBass.wav" repeat="1"/>
+  <sampler group="[Sampler26]" location="/Users/thatchavit/mixxx/res/skins/VirtualDJ/samples/LOOPMASTERS Loops/DeepSkyBass.wav" repeat="1"/>
+  <sampler group="[Sampler27]" location="/Users/thatchavit/mixxx/res/skins/VirtualDJ/samples/LOOPMASTERS Loops/DiscoBass.wav" repeat="1"/>
+  <sampler group="[Sampler28]" location="/Users/thatchavit/mixxx/res/skins/VirtualDJ/samples/LOOPMASTERS Loops/PersistantBass.wav" repeat="1"/>
+  <sampler group="[Sampler29]" location="/Users/thatchavit/mixxx/res/skins/VirtualDJ/samples/AUDIO FX/Air Horn.wav" repeat="0"/>
+  <sampler group="[Sampler30]" location="/Users/thatchavit/mixxx/res/skins/VirtualDJ/samples/AUDIO FX/Siren.wav" repeat="0"/>
+  <sampler group="[Sampler31]" location="/Users/thatchavit/mixxx/res/skins/VirtualDJ/samples/AUDIO FX/Explosion.wav" repeat="0"/>
+  <sampler group="[Sampler32]" location="/Users/thatchavit/mixxx/res/skins/VirtualDJ/samples/AUDIO FX/Applause.wav" repeat="0"/>
+  <sampler group="[Sampler33]" location="/Users/thatchavit/mixxx/res/skins/VirtualDJ/samples/AUDIO FX/Laugh.wav" repeat="0"/>
+  <sampler group="[Sampler34]" location="/Users/thatchavit/mixxx/res/skins/VirtualDJ/samples/AUDIO FX/Thunder.wav" repeat="0"/>
+  <sampler group="[Sampler35]" location="/Users/thatchavit/mixxx/res/skins/VirtualDJ/samples/AUDIO FX/Gun Shot.wav" repeat="0"/>
+  <sampler group="[Sampler36]" location="/Users/thatchavit/mixxx/res/skins/VirtualDJ/samples/AUDIO FX/Heart Beat.wav" repeat="0"/>
+  <sampler group="[Sampler37]" location="/Users/thatchavit/mixxx/res/skins/VirtualDJ/samples/VIDEOS/Dancer.wav" repeat="0"/>
+  <sampler group="[Sampler38]" location="/Users/thatchavit/mixxx/res/skins/VirtualDJ/samples/VIDEOS/Dancers.wav" repeat="0"/>
+  <sampler group="[Sampler39]" location="/Users/thatchavit/mixxx/res/skins/VirtualDJ/samples/VIDEOS/1 2 3.wav" repeat="0"/>
+  <sampler group="[Sampler40]" location="/Users/thatchavit/mixxx/res/skins/VirtualDJ/samples/VIDEOS/Countdown.wav" repeat="0"/>
+  <sampler group="[Sampler41]" location="/Users/thatchavit/mixxx/res/skins/VirtualDJ/samples/VIDEOS/Put Your Hands Up.wav" repeat="0"/>
+  <sampler group="[Sampler42]" location="/Users/thatchavit/mixxx/res/skins/VirtualDJ/samples/VIDEOS/Make Some Noise.wav" repeat="0"/>
+  <sampler group="[Sampler43]" location="/Users/thatchavit/mixxx/res/skins/VirtualDJ/samples/VIDEOS/Sing It.wav" repeat="0"/>
+  <sampler group="[Sampler44]" location="/Users/thatchavit/mixxx/res/skins/VirtualDJ/samples/VIDEOS/Everybody Dance Now.wav" repeat="0"/>
+  <sampler group="[Sampler45]"/>
+  <sampler group="[Sampler46]"/>
+  <sampler group="[Sampler47]"/>
+  <sampler group="[Sampler48]"/>
+  <sampler group="[Sampler49]"/>
+  <sampler group="[Sampler50]"/>
+  <sampler group="[Sampler51]"/>
+  <sampler group="[Sampler52]"/>
+</samplerbank>

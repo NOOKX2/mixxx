@@ -1,0 +1,24 @@
+<!DOCTYPE template>
+<!--
+  Description:
+    VoiceMeeter-style fader whose colored fill follows the handle.
+  Variables:
+    ObjectName, control, color ("green" or "red"), barcolor
+-->
+<Template>
+  <SliderComposed>
+    <ObjectName><Variable name="ObjectName"/></ObjectName>
+    <Size>30f,-1me</Size>
+    <Slider scalemode="STRETCH">image/vm_track_<Variable name="color"/>.svg</Slider>
+    <Handle scalemode="STRETCH_ASPECT">image/vm_handle_<Variable name="color"/>.svg</Handle>
+    <Horizontal>false</Horizontal>
+    <BarColor><Variable name="barcolor"/></BarColor>
+    <BarWidth>10</BarWidth>
+    <BarAxisPos>15</BarAxisPos>
+    <BarMargins>6,6</BarMargins>
+    <BarRoundCaps>true</BarRoundCaps>
+    <Connection>
+      <ConfigKey><Variable name="control"/></ConfigKey>
+    </Connection>
+  </SliderComposed>
+</Template>

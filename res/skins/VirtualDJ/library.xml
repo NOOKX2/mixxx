@@ -79,81 +79,116 @@
             <SizePolicy>me,me</SizePolicy>
             <MinimumSize>180,50</MinimumSize>
             <Children>
-              <WidgetGroup>
-                <ObjectName>AutomixHeader</ObjectName>
-                <Layout>horizontal</Layout>
-                <SizePolicy>me,f</SizePolicy>
-                <MinimumSize>-1,22</MinimumSize>
-                <MaximumSize>-1,22</MaximumSize>
-                <Children>
-                  <Template src="skin:btn.xml">
-                    <SetVariable name="ObjectName">AutomixToggle</SetVariable>
-                    <SetVariable name="Size">20f,18f</SetVariable>
-                    <SetVariable name="text">⇄</SetVariable>
-                    <SetVariable name="control">[AutoDJ],enabled</SetVariable>
-                  </Template>
-                  <Label><ObjectName>AutomixTitle</ObjectName><Text>AUTOMIX</Text></Label>
-                  <WidgetGroup><Size>0me,1f</Size></WidgetGroup>
-                  <Template src="skin:btn.xml">
-                    <SetVariable name="ObjectName">AutomixButton</SetVariable>
-                    <SetVariable name="Size">22f,18f</SetVariable>
-                    <SetVariable name="text">⤨</SetVariable>
-                    <SetVariable name="control">[AutoDJ],shuffle_playlist</SetVariable>
-                  </Template>
-                  <Template src="skin:btn.xml">
-                    <SetVariable name="ObjectName">AutomixButton</SetVariable>
-                    <SetVariable name="Size">22f,18f</SetVariable>
-                    <SetVariable name="text">⏭</SetVariable>
-                    <SetVariable name="control">[AutoDJ],skip_next</SetVariable>
-                  </Template>
-                  <Template src="skin:btn.xml">
-                    <SetVariable name="ObjectName">AutomixButton</SetVariable>
-                    <SetVariable name="Size">30f,18f</SetVariable>
-                    <SetVariable name="text">FADE</SetVariable>
-                    <SetVariable name="control">[AutoDJ],fade_now</SetVariable>
-                  </Template>
-                </Children>
-              </WidgetGroup>
+              <Template src="skin:sampler_panel.xml"/>
 
+              <!-- AUTOMIX VIEW -->
               <WidgetGroup>
-                <ObjectName>ListHeader</ObjectName>
-                <Layout>horizontal</Layout>
-                <SizePolicy>me,f</SizePolicy>
-                <MinimumSize>-1,16</MinimumSize>
-                <MaximumSize>-1,16</MaximumSize>
-                <Children>
-                  <Label><ObjectName>ListHeaderCell</ObjectName><Size>30f,-1me</Size><Text>#</Text></Label>
-                  <Label><ObjectName>ListHeaderCell</ObjectName><SizePolicy>me,me</SizePolicy><Text>Sampler</Text></Label>
-                </Children>
-              </WidgetGroup>
-
-              <WidgetGroup>
-                <ObjectName>SamplerList</ObjectName>
                 <Layout>vertical</Layout>
                 <SizePolicy>me,me</SizePolicy>
                 <Children>
-                  <Template src="skin:sampler_row.xml"><SetVariable name="s">1</SetVariable></Template>
-                  <Template src="skin:sampler_row.xml"><SetVariable name="s">2</SetVariable></Template>
-                  <Template src="skin:sampler_row.xml"><SetVariable name="s">3</SetVariable></Template>
-                  <Template src="skin:sampler_row.xml"><SetVariable name="s">4</SetVariable></Template>
-                  <Template src="skin:sampler_row.xml"><SetVariable name="s">5</SetVariable></Template>
-                  <Template src="skin:sampler_row.xml"><SetVariable name="s">6</SetVariable></Template>
-                  <Template src="skin:sampler_row.xml"><SetVariable name="s">7</SetVariable></Template>
-                  <Template src="skin:sampler_row.xml"><SetVariable name="s">8</SetVariable></Template>
-                  <WidgetGroup><Size>1f,0me</Size></WidgetGroup>
+                  <WidgetGroup>
+                    <ObjectName>AutomixHeader</ObjectName>
+                    <Layout>horizontal</Layout>
+                    <SizePolicy>me,f</SizePolicy>
+                    <MinimumSize>-1,26</MinimumSize>
+                    <MaximumSize>-1,26</MaximumSize>
+                    <Children>
+                      <Template src="skin:btn.xml">
+                        <SetVariable name="ObjectName">AutomixToggle</SetVariable>
+                        <SetVariable name="Size">20f,18f</SetVariable>
+                        <SetVariable name="text">⇄</SetVariable>
+                        <SetVariable name="control">[AutoDJ],enabled</SetVariable>
+                      </Template>
+                      <Label><ObjectName>AutomixTitle</ObjectName><Text>AUTOMIX</Text></Label>
+                      <WidgetGroup><Size>0me,1f</Size></WidgetGroup>
+                      <Template src="skin:btn.xml">
+                        <SetVariable name="ObjectName">AutomixButton</SetVariable>
+                        <SetVariable name="Size">22f,18f</SetVariable>
+                        <SetVariable name="text">⤨</SetVariable>
+                        <SetVariable name="control">[AutoDJ],shuffle_playlist</SetVariable>
+                      </Template>
+                      <Template src="skin:btn.xml">
+                        <SetVariable name="ObjectName">AutomixButton</SetVariable>
+                        <SetVariable name="Size">22f,18f</SetVariable>
+                        <SetVariable name="text">⏭</SetVariable>
+                        <SetVariable name="control">[AutoDJ],skip_next</SetVariable>
+                      </Template>
+                      <Template src="skin:btn.xml">
+                        <SetVariable name="ObjectName">AutomixButton</SetVariable>
+                        <SetVariable name="Size">30f,18f</SetVariable>
+                        <SetVariable name="text">FADE</SetVariable>
+                        <SetVariable name="control">[AutoDJ],fade_now</SetVariable>
+                      </Template>
+                    </Children>
+                  </WidgetGroup>
+
+                  <WidgetGroup>
+                    <ObjectName>ListHeader</ObjectName>
+                    <Layout>horizontal</Layout>
+                    <SizePolicy>me,f</SizePolicy>
+                    <MinimumSize>-1,16</MinimumSize>
+                    <MaximumSize>-1,16</MaximumSize>
+                    <Children>
+                      <Label><ObjectName>ListHeaderCell</ObjectName><Size>30f,-1me</Size><Text>#</Text></Label>
+                      <Label><ObjectName>ListHeaderCell</ObjectName><SizePolicy>me,me</SizePolicy><Text>Sampler</Text></Label>
+                    </Children>
+                  </WidgetGroup>
+
+                  <WidgetGroup>
+                    <ObjectName>SamplerList</ObjectName>
+                    <Layout>vertical</Layout>
+                    <SizePolicy>me,me</SizePolicy>
+                    <Children>
+                      <Template src="skin:sampler_row.xml"><SetVariable name="s">1</SetVariable></Template>
+                      <Template src="skin:sampler_row.xml"><SetVariable name="s">2</SetVariable></Template>
+                      <Template src="skin:sampler_row.xml"><SetVariable name="s">3</SetVariable></Template>
+                      <Template src="skin:sampler_row.xml"><SetVariable name="s">4</SetVariable></Template>
+                      <Template src="skin:sampler_row.xml"><SetVariable name="s">5</SetVariable></Template>
+                      <Template src="skin:sampler_row.xml"><SetVariable name="s">6</SetVariable></Template>
+                      <Template src="skin:sampler_row.xml"><SetVariable name="s">7</SetVariable></Template>
+                      <Template src="skin:sampler_row.xml"><SetVariable name="s">8</SetVariable></Template>
+                      <WidgetGroup><Size>1f,0me</Size></WidgetGroup>
+                    </Children>
+                  </WidgetGroup>
                 </Children>
+                <Connection>
+                  <ConfigKey>[VDJ],side_panel_tab</ConfigKey>
+                  <Transform><IsEqual>1</IsEqual></Transform>
+                  <BindProperty>visible</BindProperty>
+                </Connection>
               </WidgetGroup>
 
               <WidgetGroup>
                 <ObjectName>BottomTabs</ObjectName>
                 <Layout>horizontal</Layout>
                 <SizePolicy>me,f</SizePolicy>
-                <MinimumSize>-1,20</MinimumSize>
-                <MaximumSize>-1,20</MaximumSize>
+                <MinimumSize>-1,22</MinimumSize>
+                <MaximumSize>-1,22</MaximumSize>
                 <Children>
-                  <Label><ObjectName>BottomTab</ObjectName><SizePolicy>me,me</SizePolicy><Text>Sidelist</Text><Alignment>center</Alignment></Label>
-                  <Label><ObjectName>BottomTab</ObjectName><SizePolicy>me,me</SizePolicy><Text>Sampler</Text><Alignment>center</Alignment></Label>
-                  <Label><ObjectName>BottomTabActive</ObjectName><SizePolicy>me,me</SizePolicy><Text>Automix</Text><Alignment>center</Alignment></Label>
+                  <PushButton>
+                    <ObjectName>BottomTabBtn</ObjectName>
+                    <SizePolicy>me,me</SizePolicy>
+                    <NumberStates>2</NumberStates>
+                    <State><Number>0</Number><Text>▦ Sampler</Text></State>
+                    <State><Number>1</Number><Text>▦ Sampler</Text></State>
+                    <Connection>
+                      <ConfigKey>[VDJ],side_panel_tab</ConfigKey>
+                      <Transform><IsEqual>0</IsEqual></Transform>
+                      <ButtonState>LeftButton</ButtonState>
+                    </Connection>
+                  </PushButton>
+                  <PushButton>
+                    <ObjectName>BottomTabBtn</ObjectName>
+                    <SizePolicy>me,me</SizePolicy>
+                    <NumberStates>2</NumberStates>
+                    <State><Number>0</Number><Text>⇄ Automix</Text></State>
+                    <State><Number>1</Number><Text>⇄ Automix</Text></State>
+                    <Connection>
+                      <ConfigKey>[VDJ],side_panel_tab</ConfigKey>
+                      <Transform><IsEqual>1</IsEqual></Transform>
+                      <ButtonState>LeftButton</ButtonState>
+                    </Connection>
+                  </PushButton>
                 </Children>
               </WidgetGroup>
             </Children>
@@ -241,7 +276,8 @@
                 <SizePolicy>me,me</SizePolicy>
                 <Children>
                   <Template src="skin:dfx_eq.xml"/>
-                  <WidgetGroup><Size>1f,0me</Size></WidgetGroup>
+                  <WidgetGroup><Size>1f,4f</Size></WidgetGroup>
+                  <Template src="skin:output_mixer.xml"/>
                 </Children>
                 <Connection>
                   <ConfigKey>[VDJ],right_pane_tab</ConfigKey>
