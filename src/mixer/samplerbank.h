@@ -1,6 +1,8 @@
 #pragma once
 
 #include <QObject>
+#include <QSet>
+#include <QString>
 #include <memory>
 
 #include "preferences/usersettings.h"
@@ -19,7 +21,12 @@ class SamplerBank : public QObject {
             PlayerManager* pPlayerManager);
 
     bool saveSamplerBankToPath(const QString& samplerBankPath);
-    bool loadSamplerBankFromPath(const QString& samplerBankPath);
+    // Relative sample locations are resolved against the directory of the
+    // bank file. Groups in skipGroups are left untouched. If pLoadedGroups is
+    // given, it receives every group that was assigned a sample location.
+    bool loadSamplerBankFromPath(const QString& samplerBankPath,
+            QSet<QString>* pLoadedGroups = nullptr,
+            const QSet<QString>& skipGroups = QSet<QString>());
 
   private slots:
     void slotSaveSamplerBank(double v);

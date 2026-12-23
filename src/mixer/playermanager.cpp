@@ -1,7 +1,9 @@
 #include "mixer/playermanager.h"
 
+#include <QFileInfo>
 #include <QMutexLocker>
 #include <QRegularExpression>
+#include <QSet>
 
 #include "audio/types.h"
 #include "control/controlobject.h"
@@ -401,7 +403,18 @@ void PlayerManager::addDeckInner() {
 }
 
 void PlayerManager::loadSamplers() {
-    m_pSamplerBank->loadSamplerBankFromPath(getDefaultSamplerPath(m_pConfig));
+    QSet<QString> userLoadedGroups;
+    m_pSamplerBank->loadSamplerBankFromPath(
+            getDefaultSamplerPath(m_pConfig), &userLoadedGroups);
+
+    // Pads the user has not filled get the samples shipped with the app, so
+    // they work right after installation.
+    const QString bundledBankPath = m_pConfig->getResourcePath() +
+            QStringLiteral("skins/VirtualDJ/samples/VDJ_Sampler_Bank.xml");
+    if (QFileInfo::exists(bundledBankPath)) {
+        m_pSamplerBank->loadSamplerBankFromPath(
+                bundledBankPath, nullptr, userLoadedGroups);
+    }
 }
 
 void PlayerManager::addSampler() {

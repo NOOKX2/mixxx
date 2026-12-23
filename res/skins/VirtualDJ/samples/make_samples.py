@@ -549,7 +549,9 @@ def main():
             name, make = pad
             path = os.path.join(folder, name + ".wav")
             write_wav(path, make())
-            xml.append('  <sampler group="%s" location="%s" repeat="%d"/>' % (group, path, rep))
+            # Relative to this folder, so the bank works wherever Mixxx is installed.
+            location = os.path.relpath(path, HERE).replace(os.sep, "/")
+            xml.append('  <sampler group="%s" location="%s" repeat="%d"/>' % (group, location, rep))
             print(group, bank, name, f"repeat={rep}")
     xml.append("</samplerbank>")
     with open(os.path.join(HERE, "VDJ_Sampler_Bank.xml"), "w", encoding="utf-8") as f:

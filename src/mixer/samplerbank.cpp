@@ -1,6 +1,8 @@
 #include "mixer/samplerbank.h"
 
+#include <QDir>
 #include <QFileDialog>
+#include <QFileInfo>
 #include <QMessageBox>
 #include <QStandardPaths>
 
@@ -23,6 +25,28 @@ const char kSamplerFileType[] = QT_TRANSLATE_NOOP("SamplerBank", "Mixxx Sampler 
 
 const QString kRepeat = QStringLiteral("repeat");
 const QString kQuantize = QStringLiteral("quantize");
+
+// Samples shipped with the VirtualDJ skin. Saved banks may point to a copy in
+// another installation (e.g. a source checkout), which a sandboxed app cannot
+// read without prompting, so they are redirected to the bundled copy.
+const QString kBundledSamplesDir = QStringLiteral("skins/VirtualDJ/samples/");
+
+QString resolveSampleLocation(const QString& location,
+        const QDir& bankDir,
+        const QString& resourcePath) {
+    if (QFileInfo(location).isRelative()) {
+        return bankDir.absoluteFilePath(location);
+    }
+    const int bundledIndex = location.indexOf(QChar('/') + kBundledSamplesDir);
+    if (bundledIndex >= 0) {
+        const QString bundledLocation = resourcePath + kBundledSamplesDir +
+                location.mid(bundledIndex + 1 + kBundledSamplesDir.size());
+        if (QFileInfo::exists(bundledLocation)) {
+            return bundledLocation;
+        }
+    }
+    return location;
+}
 
 } // anonymous namespace
 
@@ -174,7 +198,9 @@ void SamplerBank::slotLoadSamplerBank(double v) {
     }
 }
 
-bool SamplerBank::loadSamplerBankFromPath(const QString& samplerBankPath) {
+bool SamplerBank::loadSamplerBankFromPath(const QString& samplerBankPath,
+        QSet<QString>* pLoadedGroups,
+        const QSet<QString>& skipGroups) {
     // The user has picked a new directory via a file dialog. This means the
     // system sandboxer (if we are sandboxed) has granted us permission to this
     // folder. We don't need access to this file on a regular basis so we do not
@@ -204,6 +230,8 @@ bool SamplerBank::loadSamplerBankFromPath(const QString& samplerBankPath) {
         return false;
     }
 
+    const QDir bankDir = QFileInfo(samplerBankPath).absoluteDir();
+    const QString resourcePath = m_pConfig->getResourcePath();
     QDomNode n = root.firstChild();
 
     while (!n.isNull()) {
@@ -215,7 +243,15 @@ bool SamplerBank::loadSamplerBankFromPath(const QString& samplerBankPath) {
                 QString location = e.attribute("location", "");
                 int samplerNum;
 
-                if (!group.isEmpty() && m_pPlayerManager->isSamplerGroup(group, &samplerNum)) {
+                if (!location.isEmpty()) {
+                    location = resolveSampleLocation(location, bankDir, resourcePath);
+                }
+
+                if (!group.isEmpty() && !skipGroups.contains(group) &&
+                        m_pPlayerManager->isSamplerGroup(group, &samplerNum)) {
+                    if (pLoadedGroups && !location.isEmpty()) {
+                        pLoadedGroups->insert(group);
+                    }
                     if (m_pPlayerManager->numberOfSamplers() < samplerNum) {
                         m_pCONumSamplers->set(samplerNum);
                     }
